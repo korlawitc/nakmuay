@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="cu_page_title">วัฒนธรรม — NAK MUAY</title>
+  <link rel="icon" type="image/png" href="../assets/icons/logo.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@200;400;600;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/mainadition.css">
+  <link rel="stylesheet" href="../css/culture.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <script src="../java/lang.js"></script>
+  <script defer src="../java/include.js"></script>
+  <script defer src="../java/culture.js"></script>
+</head>
+<body>
+
+  <div class="culture-progress" id="cultureProgress"></div>
+
+  <div id="navbar"></div>
+
+  <main class="culture-main">
+
+    <!-- ══════════════════════════════════════════════════════
+         01 · HERO
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="c-hero" id="cultureHero">
+
+      <div class="c-hero__bg"        id="heroBg"></div>
+      <div class="c-hero__sak-yant"  id="heroYant"></div>
+      <div class="c-hero__overlay"></div>
+
+      <canvas class="c-hero__particles" id="heroCanvas"></canvas>
+
+      <div class="c-hero__content">
+        <div class="badge-pulse" data-i18n="cu_hero_badge">· ศิลปะแห่งแปดอวัยวะ ·</div>
+
+        <h1 class="c-hero__title">
+          <span data-i18n="cu_hero_title">สืบทอดประเพณี,</span><br>
+          <span class="text-gold glitch" data-text="นิยามสมรรถภาพ" data-i18n="cu_hero_title_gold">นิยามสมรรถภาพ</span>
+        </h1>
+
+        <div class="divider-gold"></div>
+
+        <p class="c-hero__sub" data-i18n="cu_hero_sub">เจ็ดศตวรรษแห่งการต่อสู้ศักดิ์สิทธิ์ สายธารที่ไม่เคยขาดสาย</p>
+
+        <div class="c-hero__cta">
+          <a href="#pillars" class="btn-gold" data-i18n="cu_hero_cta_explore">สำรวจวัฒนธรรม</a>
+          <button class="btn-sarama" id="saramaBtn">
+            <span class="sarama-icon" id="saramaIcon">♪</span>
+            <span data-i18n="cu_hero_cta_sarama">เล่นเพลงสาระมา</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="c-hero__scroll">
+        <div class="scroll-line"></div>
+        <span data-i18n="cu_hero_scroll">เลื่อนลง</span>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         02 · STATS BAR
+    ═══════════════════════════════════════════════════════════ -->
+    <div class="c-stats" id="statsBar">
+  <div class="c-stats__item" data-count="700" data-suffix-th="+" data-suffix-en="+">
+    <span class="c-stats__num">0</span>
+    <span class="c-stats__label" data-i18n="cu_stat1_label">ปีแห่งประวัติศาสตร์</span>
+  </div>
+  <div class="c-stats__div"></div>
+  <div class="c-stats__item" data-count="8" data-suffix-th=" อวัยวะ" data-suffix-en=" Limbs">
+    <span class="c-stats__num">0</span>
+    <span class="c-stats__label" data-i18n="cu_stat2_label">อาวุธแห่งร่างกาย</span>
+  </div>
+  <div class="c-stats__div"></div>
+  <div class="c-stats__item" data-count="4" data-suffix-th=" ขั้นตอน" data-suffix-en=" Steps">
+    <span class="c-stats__num">0</span>
+    <span class="c-stats__label" data-i18n="cu_stat3_label">พิธีไหว้ครู</span>
+  </div>
+  <div class="c-stats__div"></div>
+  <div class="c-stats__item" data-count="3" data-suffix-th=" ชิ้น" data-suffix-en=" Pieces">
+    <span class="c-stats__num">0</span>
+    <span class="c-stats__label" data-i18n="cu_stat4_label">วงดนตรีสาระมา</span>
+  </div>
+</div>
+
+    <!-- ══════════════════════════════════════════════════════
+         03 · PHILOSOPHY
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="c-philosophy" id="philosophy">
+      <div class="c-philosophy__text reveal-left">
+        <span class="eyebrow" data-i18n="cu_phil_eyebrow">· ต้นกำเนิด ·</span>
+        <h2>
+          <span data-i18n="cu_phil_title">มากกว่าการต่อสู้</span><br>
+          <span class="text-gold" data-i18n="cu_phil_title_gold">การเดินทางแห่งจิตวิญญาณ</span>
+        </h2>
+        <p data-i18n="cu_phil_p1">มวยไทยหยั่งรากลึกในปรัชญาพุทธศาสนาและความเชื่อแบบวิญญาณนิยม ไม่ใช่เพียงศิลปะการต่อสู้ แต่คือการปฏิบัติทางจิตวิญญาณที่ลึกซึ้ง ตลอดหลายศตวรรษ นักมวยต่างรู้ดีว่าพลังที่แท้จริงไม่ได้มาจากความแข็งแกร่งทางกายเพียงอย่างเดียว แต่มาจากจิตใจที่มีวินัยและจิตวิญญาณที่เคารพบูชา</p>
+        <p data-i18n="cu_phil_p2">ก่อนที่หมัดแรกจะออก นักมวยจะแสดงความเคารพต่อครูบาอาจารย์ บรรพบุรุษ และสิ่งศักดิ์สิทธิ์ประจำเวที ผ่านการร่ายรำอันประณีตของพิธีไหว้ครูรำมวย</p>
+        <a href="#ritual" class="btn-outline" data-i18n="cu_phil_btn">ค้นพบพิธีกรรม →</a>
+      </div>
+
+      <div class="c-philosophy__visual reveal-right">
+        <div class="c-philosophy__img-wrap">
+          <img src="../assets/images/PHILOSOPHY.png" alt="ไหว้ครู — พิธีกรรมศักดิ์สิทธิ์" loading="lazy">
+          <div class="img-corner tl"></div>
+          <div class="img-corner tr"></div>
+          <div class="img-corner bl"></div>
+          <div class="img-corner br"></div>
+          <div class="c-philosophy__quote-float">
+            <span class="qmark">"</span>
+            <p data-i18n="cu_phil_quote">เวทีคือวิหาร<br>ทุกการชกคือบทสวด</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         04 · CULTURAL PILLARS
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="c-pillars" id="pillars">
+      <div class="section-header reveal-up">
+        <span class="eyebrow" data-i18n="cu_pillars_eyebrow">· รากฐาน ·</span>
+        <h2 data-i18n="cu_pillars_title">เสาหลักทางวัฒนธรรม</h2>
+        <p class="section-sub" data-i18n="cu_pillars_sub">สามองค์ประกอบศักดิ์สิทธิ์ที่กำหนดทุกการชก</p>
+      </div>
+
+      <div class="c-pillars__grid">
+
+        <!-- Card 1 -->
+        <div class="pillar-card reveal-up" style="--delay:.1s" data-flip>
+          <div class="pillar-card__front">
+            <div class="pillar-glow"></div>
+            <div class="pillar-num" data-i18n="cu_p1_num">01</div>
+            <div class="pillar-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1"/>
+                <path d="M24 8L24 40M8 24L40 24" stroke="currentColor" stroke-width="1" opacity=".3"/>
+                <circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M24 16L27 21L33 22L28.5 26.5L30 33L24 30L18 33L19.5 26.5L15 22L21 21Z" fill="currentColor" opacity=".6"/>
+              </svg>
+            </div>
+            <h3 data-i18n="cu_p1_title">การไหว้ครู</h3>
+            <p data-i18n="cu_p1_desc">บทสวดที่เคลื่อนไหว เพื่อแสดงความเคารพต่อครู บรรพบุรุษ และสิ่งศักดิ์สิทธิ์ พิธีก่อนชกนี้อุ่นร่างกายและปิดผนึกเวทีทางจิตวิญญาณ</p>
+            <div class="pillar-tags">
+              <span data-i18n="cu_p1_tag1">พิธีก่อนชก</span>
+              <span data-i18n="cu_p1_tag2">คุ้มครองจิตวิญญาณ</span>
+            </div>
+            <div class="pillar-flip-hint" data-i18n="cu_p1_flip">↺ คลิกเพื่อเปิดเผย</div>
+          </div>
+          <div class="pillar-card__back">
+            <h3 data-i18n="cu_p1_back_title">การไหว้ครู</h3>
+            <p data-i18n="cu_p1_back_p1">"ไหว้ครู" คือการแสดงความเคารพต่ออาจารย์ "รำมวย" คือการร่ายรำมวย แต่ละค่ายมีท่ารำเฉพาะที่สืบทอดผ่านรุ่น — เป็นเอกลักษณ์ของสายตระกูลที่แสดงก่อนทุกการชก</p>
+            <p data-i18n="cu_p1_back_p2">เมื่อจังหวะสาระมาเร่งขึ้น การรำมวยก็ลึกขึ้น — การอัญเชิญที่เปลี่ยนนักสู้ให้กลายเป็นเครื่องมือแห่งคำสอนของอาจารย์</p>
+            <a href="#ritual" class="btn-outline-sm" data-i18n="cu_p1_back_btn">ดู 4 ขั้นตอนพิธีกรรม →</a>
+          </div>
+        </div>
+
+        <!-- Card 2 (featured) -->
+        <div class="pillar-card pillar-card--featured reveal-up" style="--delay:.2s" data-flip>
+          <div class="pillar-card__front">
+            <div class="pillar-glow"></div>
+            <span class="pillar-badge" data-i18n="cu_p2_badge">ศักดิ์สิทธิ์</span>
+            <div class="pillar-num" data-i18n="cu_p2_num">02</div>
+            <div class="pillar-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M24 4C24 4 12 8 12 20L12 32L24 44L36 32L36 20C36 8 24 4 24 4Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                <circle cx="24" cy="20" r="5" fill="currentColor" opacity=".5"/>
+                <path d="M18 30Q24 26 30 30" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              </svg>
+            </div>
+            <h3 data-i18n="cu_p2_title">มงคล &amp; ประเจียด</h3>
+            <p data-i18n="cu_p2_desc">ของมงคลที่ได้รับการอวยพรจากพระสงฆ์ มงคลแทนค่ายมวย ส่วนประเจียด — ทอจากผ้านุ่งของแม่ — พกพาการคุ้มครองของท่านไว้ใกล้ชิดยามออกศึก</p>
+            <div class="pillar-tags">
+              <span data-i18n="cu_p2_tag1">เกราะศักดิ์สิทธิ์</span>
+              <span data-i18n="cu_p2_tag2">อวยพรโดยพระสงฆ์</span>
+            </div>
+            <div class="pillar-flip-hint" data-i18n="cu_p2_flip">↺ คลิกเพื่อเปิดเผย</div>
+          </div>
+          <div class="pillar-card__back">
+            <h3 data-i18n="cu_p2_back_title">มงคล &amp; ประเจียด</h3>
+            <p data-i18n="cu_p2_back_p1">มีเพียงครูเท่านั้นที่สวมและถอดมงคลได้ ขณะถอดออกจากศีรษะนักสู้ จะกล่าวคำอวยพรสุดท้าย — คำอธิษฐานให้ชนะ ปลอดภัย และมีเกียรติ สืบทอดจากอาจารย์สู่ศิษย์ข้ามศตวรรษ</p>
+            <p data-i18n="cu_p2_back_p2">ประเจียดผูกนักสู้เข้ากับผู้ที่เขาต่อสู้เพื่อ เปลี่ยนการเสียสละส่วนตัวให้เป็นจุดมุ่งหมายร่วมกัน</p>
+            <a href="#ritual" class="btn-outline-sm" data-i18n="cu_p2_back_btn">ดูพิธีถอดมงคล →</a>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="pillar-card reveal-up" style="--delay:.3s" data-flip>
+          <div class="pillar-card__front">
+            <div class="pillar-glow"></div>
+            <div class="pillar-num" data-i18n="cu_p3_num">03</div>
+            <div class="pillar-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect x="10" y="28" width="4" height="16" rx="2" fill="currentColor" opacity=".5"/>
+                <rect x="18" y="22" width="4" height="22" rx="2" fill="currentColor" opacity=".6"/>
+                <rect x="26" y="16" width="4" height="28" rx="2" fill="currentColor" opacity=".7"/>
+                <rect x="34" y="10" width="4" height="34" rx="2" fill="currentColor" opacity=".8"/>
+                <path d="M6 44L42 44" stroke="currentColor" stroke-width="1" opacity=".4"/>
+                <circle cx="12" cy="26" r="3" stroke="currentColor" stroke-width="1"/>
+                <circle cx="20" cy="20" r="3" stroke="currentColor" stroke-width="1"/>
+                <circle cx="28" cy="14" r="3" stroke="currentColor" stroke-width="1"/>
+                <circle cx="36" cy="8"  r="3" stroke="currentColor" stroke-width="1"/>
+              </svg>
+            </div>
+            <h3 data-i18n="cu_p3_title">ดนตรีสาระมา</h3>
+            <p data-i18n="cu_p3_desc">ปี่ชวา กลองแขก และฉิ่ง — วงดนตรีสาระมาหายใจไปพร้อมกับนักสู้ จังหวะเร่งขึ้นตามความเข้มข้นของการต่อสู้</p>
+            <div class="pillar-tags">
+              <span data-i18n="cu_p3_tag1">ปี่ชวา</span>
+              <span data-i18n="cu_p3_tag2">กลองแขก</span>
+            </div>
+            <div class="pillar-flip-hint" data-i18n="cu_p3_flip">↺ คลิกเพื่อเปิดเผย</div>
+          </div>
+          <div class="pillar-card__back">
+            <h3 data-i18n="cu_p3_back_title">ดนตรีสาระมา</h3>
+            <p data-i18n="cu_p3_back_p1">สาระมาไม่ได้ประกอบการชก — มันคือระบบประสาทของการชก นักดนตรีหลายรุ่นเรียนรู้ที่จะอ่านการต่อสู้ดั่งโน้ตเพลง เร่งจังหวะเมื่อการปะทะรุนแรงและสงบลงในยามหยุดพัก</p>
+            <p data-i18n="cu_p3_back_p2">นักดนตรีผู้เชี่ยวชาญสามารถทำนายผลการชกได้จากจังหวะเพียงอย่างเดียว</p>
+            <a href="#" class="btn-outline-sm" id="saramaBtnCard" data-i18n="cu_p3_back_btn">♪ เล่นสาระมา →</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         05 · RITUAL STEPS
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="c-ritual" id="ritual">
+      <div class="c-ritual__bg-text">ไหว้ครู</div>
+      <div class="c-ritual__inner">
+        <div class="section-header reveal-up">
+          <span class="eyebrow" data-i18n="cu_ritual_eyebrow">· พิธีกรรมศักดิ์สิทธิ์ ·</span>
+          <h2 data-i18n="cu_ritual_title">พิธีไหว้ครูรำมวย</h2>
+          <p class="section-sub" data-i18n="cu_ritual_sub">สี่ท่วงท่า สายธารที่ไม่เคยขาดสาย</p>
+        </div>
+
+        <div class="c-ritual__steps" id="ritualSteps">
+
+          <div class="ritual-step active" data-step="1">
+            <div class="ritual-step__header">
+              <div class="step-num" data-i18n="cu_rs1_num">01</div>
+              <h3 data-i18n="cu_rs1_title">คุกเข่าและไหว้</h3>
+              <span class="step-arrow">↓</span>
+            </div>
+            <div class="ritual-step__body">
+              <p data-i18n="cu_rs1_body">นักสู้คุกเข่าที่กลางเวทีและทำการไหว้ — ประนมมือและก้มศีรษะสามครั้ง เพื่อแสดงความเคารพต่อพระพุทธ พระธรรม และพระสงฆ์ ยอมรับรากฐานทางจิตวิญญาณก่อนสิ่งอื่นใด</p>
+              <div class="step-meta">
+                <span data-i18n="cu_rs1_meta1">ระยะเวลา · ~30 วินาที</span>
+                <span data-i18n="cu_rs1_meta2">ทิศทาง · ทิศตะวันออก (พระอาทิตย์ขึ้น)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ritual-step" data-step="2">
+            <div class="ritual-step__header">
+              <div class="step-num" data-i18n="cu_rs2_num">02</div>
+              <h3 data-i18n="cu_rs2_title">ปิดผนึกเวที</h3>
+              <span class="step-arrow">↓</span>
+            </div>
+            <div class="ritual-step__body">
+              <p data-i18n="cu_rs2_body">นักสู้เดินตามเข็มนาฬิการอบเวทีทั้งหมด โดยมีมือข้างหนึ่งวางบนเชือกด้านบน เป็นการปิดผนึกพื้นที่ศักดิ์สิทธิ์ — กักวิญญาณผู้คุ้มครองไว้ภายในและขับไล่สิ่งชั่วร้ายออกไป เวทีกลายเป็นวิหาร</p>
+              <div class="step-meta">
+                <span data-i18n="cu_rs2_meta1">ทิศทาง · ตามเข็มนาฬิกา</span>
+                <span data-i18n="cu_rs2_meta2">ความหมาย · ขอบเขตทางจิตวิญญาณ</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ritual-step" data-step="3">
+            <div class="ritual-step__header">
+              <div class="step-num" data-i18n="cu_rs3_num">03</div>
+              <h3 data-i18n="cu_rs3_title">การรำมวย</h3>
+              <span class="step-arrow">↓</span>
+            </div>
+            <div class="ritual-step__body">
+              <p data-i18n="cu_rs3_body">แต่ละค่ายมีท่ารำมวยเฉพาะที่สืบทอดผ่านหลายรุ่น นักสู้แสดงการโจมตี การกระทืบ และท่าทางที่มีแบบแผน — แสดงให้เห็นคำสอนของอาจารย์และอัญเชิญพลังแห่งสายตระกูล</p>
+              <div class="step-meta">
+                <span data-i18n="cu_rs3_meta1">รูปแบบ · เฉพาะค่าย</span>
+                <span data-i18n="cu_rs3_meta2">จุดประสงค์ · อัญเชิญสายตระกูล</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ritual-step" data-step="4">
+            <div class="ritual-step__header">
+              <div class="step-num" data-i18n="cu_rs4_num">04</div>
+              <h3 data-i18n="cu_rs4_title">การถอดมงคล</h3>
+              <span class="step-arrow">↓</span>
+            </div>
+            <div class="ritual-step__body">
+              <p data-i18n="cu_rs4_body">มีเพียงครูเท่านั้นที่ถอดมงคลได้ การกระทำนี้ถ่ายโอนความรับผิดชอบ — ครูได้เตรียมและคุ้มครองนักสู้แล้ว ขณะถอดออก จะกล่าวคำอวยพรสุดท้าย: คำอธิษฐานให้ชนะ ปลอดภัย และมีเกียรติ</p>
+              <div class="step-meta">
+                <span data-i18n="cu_rs4_meta1">ผู้กระทำ · ครูฝึก</span>
+                <span data-i18n="cu_rs4_meta2">สัญญาณ · เริ่มการชก</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         06 · TIMELINE
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="c-timeline" id="timeline">
+      <div class="section-header reveal-up" style="padding:0 5%">
+        <span class="eyebrow" data-i18n="cu_tl_eyebrow">· มรดก ·</span>
+        <h2 data-i18n="cu_tl_title">เจ็ดศตวรรษแห่งประวัติศาสตร์</h2>
+      </div>
+
+      <div class="c-timeline__wrapper" id="timelineWrapper">
+        <div class="c-timeline__track" id="timelineTrack">
+
+          <div class="tl-card">
+            <div class="tl-year" data-i18n="cu_tl1_year">1238</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <h4 data-i18n="cu_tl1_title">อาณาจักรสุโขทัย</h4>
+              <p data-i18n="cu_tl1_desc">มวยไทยถือกำเนิดเป็นวิชาการต่อสู้สำหรับทหารสยาม นักรบฝึกซ้อมการต่อสู้ระยะประชิดโดยใช้หมัด ศอก เข่า และแข้ง — แปดอวัยวะที่ถูกหลอมขึ้นในเบ้าหลอมแห่งสงคราม</p>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-year" data-i18n="cu_tl2_year">1411</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <h4 data-i18n="cu_tl2_title">ตำนานนายขนมต้ม</h4>
+              <p data-i18n="cu_tl2_desc">ถูกพม่าจับตัว นักสู้ไทยนายขนมต้มเอาชนะนักสู้สิบคนติดต่อกันโดยไม่หยุดพัก การไหว้ครูศักดิ์สิทธิ์ทำให้ผู้จับกุมตกตะลึง เขาได้รับอิสรภาพ — และความเป็นอมตะ</p>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-year" data-i18n="cu_tl3_year">1774</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <h4 data-i18n="cu_tl3_title">พระราชูปถัมภ์</h4>
+              <p data-i18n="cu_tl3_desc">พระบาทสมเด็จพระพุทธยอดฟ้าฯ ทรงกำหนดให้มวยไทยเป็นวิชาประจำชาติ กลายเป็นกีฬาของกษัตริย์ ฝึกซ้อมในราชสำนักและแสดงเพื่อความบันเทิงของชนชั้นสูงทั่วราชอาณาจักร</p>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-year" data-i18n="cu_tl4_year">1920</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <h4 data-i18n="cu_tl4_title">ลุมพินี &amp; ราชดำเนิน</h4>
+              <p data-i18n="cu_tl4_desc">สนามมวยสองแห่งอันโด่งดังของกรุงเทพฯ เปิดทำการ กติกาอย่างเป็นทางการ รุ่นน้ำหนัก และนวมมวยเข้ามาแทนที่การพันมือด้วยป่าน มวยไทยสมัยใหม่ถือกำเนิด — โดยไม่สูญเสียวิญญาณดั้งเดิม</p>
+            </div>
+          </div>
+
+          <div class="tl-card tl-card--now">
+            <div class="tl-year" data-i18n="cu_tl5_year">ปัจจุบัน</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <h4 data-i18n="cu_tl5_title">ศิลปะระดับโลก</h4>
+              <p data-i18n="cu_tl5_desc">ฝึกซ้อมในกว่า 160 ประเทศ ได้รับการรับรองจากโอลิมปิก แต่จิตวิญญาณยังคงไม่เปลี่ยนแปลง — มีวินัย ศักดิ์สิทธิ์ และทรงพลังอย่างไม่หยุดยั้ง สายธารไม่เคยขาด</p>
+            </div>
+          </div>
+
+        </div>
+        <div class="tl-drag-hint" id="tlDragHint" data-i18n="cu_tl_drag">← ลากเพื่อสำรวจ →</div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         07 · CULTURAL QUIZ
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="c-quiz" id="quiz">
+      <div class="c-quiz__inner">
+        <div class="section-header reveal-up">
+          <span class="eyebrow" data-i18n="cu_quiz_eyebrow">· ทดสอบตัวเอง ·</span>
+          <h2 data-i18n="cu_quiz_title">คุณรู้จักมวยไทยแค่ไหน?</h2>
+        </div>
+        <div class="c-quiz__box reveal-up" id="quizBox">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quizFill"></div>
+          </div>
+          <div id="quizContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         08 · CINEMATIC QUOTE
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="c-quote-cinematic" id="quoteSection">
+      <div class="c-quote-cinematic__grid"></div>
+      <div class="c-quote-cinematic__content">
+        <h2 class="quote-word" data-delay="0"  data-i18n="cu_word1">วินัย</h2>
+        <h2 class="quote-word" data-delay="200" data-i18n="cu_word2">เกียรติยศ</h2>
+        <h2 class="quote-word" data-delay="400" data-i18n="cu_word3">มรดก</h2>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         09 · JOIN CTA
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="c-cta" id="ctaSection">
+      <div class="c-cta__inner reveal-up">
+        <span class="eyebrow" data-i18n="cu_cta_eyebrow">· เริ่มต้นการเดินทาง ·</span>
+        <h2>
+          <span data-i18n="cu_cta_title">เข้าร่วม</span><span class="text-gold" data-i18n="cu_cta_title_gold">ชนชั้นนำ</span>
+        </h2>
+        <p data-i18n="cu_cta_desc">ฝึกซ้อมร่วมกับนักรบที่เคารพในศิลปะ เข้าถึงการโค้ชที่แท้จริง คอร์สแห่งมรดก และเครือข่ายค่ายมวยทั่วโลก</p>
+        <div class="c-cta__btns">
+          <a href="#" class="btn-gold" data-i18n="cu_cta_btn1">เข้าร่วมเลย</a>
+          <a href="../html/GymFinder.html" class="btn-outline" data-i18n="cu_cta_btn2">ค้นหาค่ายมวย →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAK MUAY - คอร์สเรียน</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/course.css">
+  <link rel="stylesheet" href="../css/course_features.css">
+  <script src="../java/lang.js"></script>
+  <script defer src="../java/include.js"></script>
+  <script defer src="../java/course_features.js"></script>
+</head>
+<body>
+
+  <div id="navbar"></div>
+
+  <main class="course-main">
+
+    <section class="course-hero">
+      <div class="course-hero-bg" style="background-image:url('/assets/images/course-hero.png')"></div>
+      <div class="course-hero-overlay"></div>
+      <div class="hero-particles" id="heroParticles"></div>
+
+      <div class="course-hero-content">
+        <div class="hero-eyebrow reveal-hero">
+          <span class="hero-line"></span>
+          <span class="hero-tag" data-i18n="c_hero_tag">เส้นทางการฝึกระดับชั้นนำ</span>
+          <span class="hero-line"></span>
+        </div>
+        <h1 class="reveal-hero" style="transition-delay:.1s">
+          <span data-i18n="c_hero_title">สร้าง</span><br>
+          <span data-i18n="c_hero_title2">ตำนานของคุณ</span>
+        </h1>
+        <p class="reveal-hero" style="transition-delay:.2s" data-i18n="c_hero_desc">
+          จากท่าพื้นฐานสู่การเตรียมพร้อมระดับแชมป์ สืบทอดจากประเพณี ขัดเกลาเพื่อสมรรถภาพสมัยใหม่
+        </p>
+        <div class="hero-stats reveal-hero" style="transition-delay:.3s">
+          <div class="hstat">
+            <span class="hstat-num" data-target="3">0</span>
+            <span class="hstat-label" data-i18n="c_stat1">เส้นทางฝึกซ้อม</span>
+          </div>
+          <div class="hstat-divider"></div>
+          <div class="hstat">
+            <span class="hstat-num" data-target="500">0</span>
+            <span class="hstat-label" data-i18n="c_stat2">นักเรียนที่ผ่านการฝึก</span>
+          </div>
+          <div class="hstat-divider"></div>
+          <div class="hstat">
+            <span class="hstat-num" data-target="12">0</span>
+            <span class="hstat-label" data-i18n="c_stat3">โค้ชผู้เชี่ยวชาญ</span>
+          </div>
+        </div>
+        <div class="hero-cta reveal-hero" style="transition-delay:.4s">
+          <button class="btn-gold" data-i18n="c_btn1"
+            onclick="document.getElementById('coursePaths').scrollIntoView({behavior:'smooth'})">
+            สำรวจเส้นทาง ↓
+          </button>
+          <button class="btn-outline" data-i18n="c_btn2"
+            onclick="document.getElementById('courseQuiz').scrollIntoView({behavior:'smooth'})">
+            ค้นหาเส้นทางของฉัน
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-scroll-hint">
+        <span></span><span data-i18n="c_scroll">เลื่อนลง</span>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="path-quiz-section" id="courseQuiz">
+      <div class="section-title reveal">
+        <span class="diamond-icon">◈</span>
+        <h3 data-i18n="c_quiz_title">ค้นหาเส้นทางของคุณ</h3>
+        <div class="line"></div>
+      </div>
+      <p class="course-sub reveal" data-i18n="c_quiz_sub">ตอบ 3 ข้อ — เราจะแนะนำ course ที่เหมาะกับคุณที่สุด</p>
+
+      <div class="path-quiz reveal" id="pathQuiz">
+        <div class="pq-step active" id="pqStep0">
+          <div class="pq-q" data-i18n="c_q1">คุณมีประสบการณ์ฝึกต่อสู้มาก่อนไหม?</div>
+          <div class="pq-opts">
+            <button class="pq-opt" onclick="pqAnswer(0,0)" data-i18n="c_q1a">🌱 ไม่เคยเลย เพิ่งเริ่ม</button>
+            <button class="pq-opt" onclick="pqAnswer(0,1)" data-i18n="c_q1b">🥊 เคยฝึก 1-2 ปี</button>
+            <button class="pq-opt" onclick="pqAnswer(0,2)" data-i18n="c_q1c">🏆 ฝึกมาหลายปี / มีประสบการณ์แข่ง</button>
+          </div>
+        </div>
+        <div class="pq-step" id="pqStep1">
+          <div class="pq-q" data-i18n="c_q2">เป้าหมายหลักของคุณคืออะไร?</div>
+          <div class="pq-opts">
+            <button class="pq-opt" onclick="pqAnswer(1,0)" data-i18n="c_q2a">💪 ออกกำลังกาย / ลดน้ำหนัก</button>
+            <button class="pq-opt" onclick="pqAnswer(1,1)" data-i18n="c_q2b">🎯 เรียนรู้เทคนิคจริงจัง</button>
+            <button class="pq-opt" onclick="pqAnswer(1,2)" data-i18n="c_q2c">⚔️ ลงแข่งขัน / สู้จริง</button>
+          </div>
+        </div>
+        <div class="pq-step" id="pqStep2">
+          <div class="pq-q" data-i18n="c_q3">คุณมีเวลาฝึกซ้อมได้กี่ชั่วโมงต่อสัปดาห์?</div>
+          <div class="pq-opts">
+            <button class="pq-opt" onclick="pqAnswer(2,0)" data-i18n="c_q3a">⏱ 2-4 ชั่วโมง</button>
+            <button class="pq-opt" onclick="pqAnswer(2,1)" data-i18n="c_q3b">⏱ 5-8 ชั่วโมง</button>
+            <button class="pq-opt" onclick="pqAnswer(2,2)" data-i18n="c_q3c">🔥 10+ ชั่วโมง</button>
+          </div>
+        </div>
+        <div class="pq-result" id="pqResult" style="display:none">
+          <div class="pq-result-icon" id="pqResultIcon">🥋</div>
+          <div class="pq-result-text">
+            <div class="pq-result-label" data-i18n="c_result_label">เราแนะนำ</div>
+            <div class="pq-result-course" id="pqResultCourse">เส้นทางพื้นฐาน</div>
+            <div class="pq-result-reason" id="pqResultReason">เหมาะสำหรับผู้เริ่มต้น</div>
+          </div>
+          <button class="btn-gold" data-i18n="c_result_btn"
+            onclick="document.getElementById('coursePaths').scrollIntoView({behavior:'smooth'})">
+            ดู Course นี้ →
+          </button>
+          <button class="pq-reset" onclick="resetPQ()" data-i18n="c_quiz_reset">ทำใหม่</button>
+        </div>
+        <div class="pq-dots">
+          <span class="pq-dot active" id="pqDot0"></span>
+          <span class="pq-dot" id="pqDot1"></span>
+          <span class="pq-dot" id="pqDot2"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSE CARDS -->
+    <section class="course-section" id="coursePaths">
+      <div class="section-title reveal">
+        <span class="diamond-icon">◈</span>
+        <h3 data-i18n="c_paths_title">เส้นทางการฝึก</h3>
+        <div class="line"></div>
+      </div>
+
+      <div class="course-filters reveal">
+        <button class="cf-btn active" onclick="filterCourse('all',this)" data-i18n="c_filter_all">ทั้งหมด</button>
+        <button class="cf-btn" onclick="filterCourse('beginner',this)" data-i18n="c_filter_beg">ผู้เริ่มต้น</button>
+        <button class="cf-btn" onclick="filterCourse('intermediate',this)" data-i18n="c_filter_mid">ระดับกลาง</button>
+        <button class="cf-btn" onclick="filterCourse('professional',this)" data-i18n="c_filter_pro">โปร</button>
+      </div>
+
+      <div class="course-grid" id="courseGrid">
+
+        <article class="course-card reveal" data-level="beginner">
+          <div class="course-card-level" data-i18n="c_card1_level">ระดับ 01</div>
+          <div class="course-card-image">
+            <img src="/assets/images/course-foundation.png" alt="เส้นทางพื้นฐาน">
+            <div class="card-img-overlay">
+              <div class="card-img-tag" data-i18n="c_card1_tag">ผู้เริ่มต้น</div>
+            </div>
+          </div>
+          <div class="course-card-content">
+            <h3 data-i18n="c_card1_title">เส้นทางพื้นฐาน</h3>
+            <p data-i18n="c_card1_desc">เรียนรู้แปดอวัยวะที่สำคัญ มุ่งเน้นท่าทาง การโจมตีพื้นฐาน การป้องกัน และการเสริมสร้างร่างกาย</p>
+            <div class="course-curriculum">
+              <div class="curr-item"><span class="curr-dot"></span><span data-i18n="c_card1_c1">ท่าทางพื้นฐาน & Stance</span></div>
+              <div class="curr-item"><span class="curr-dot"></span><span data-i18n="c_card1_c2">หมัดตรง หมัดเสย หมัดเหวี่ยง</span></div>
+              <div class="curr-item"><span class="curr-dot"></span><span data-i18n="c_card1_c3">เตะกลม เตะหน้า เตะข้าง</span></div>
+              <div class="curr-item curr-locked"><span data-i18n="c_card1_c4">🔒 พื้นฐานการล็อก (สัปดาห์ที่ 6+)</span></div>
+            </div>
+            <div class="course-meta">
+              <span data-i18n="c_card1_meta1">⏱ 8 สัปดาห์</span>
+              <span data-i18n="c_card1_meta2">👥 กลุ่มเล็ก</span>
+            </div>
+            <div class="course-price">
+              <span class="price-num" data-i18n="c_card1_price">฿8,500</span>
+              <span class="price-period" data-i18n="c_card1_period">/ คอร์ส</span>
+            </div>
+            <button class="btn-gold course-btn" onclick="paymentCourse('foundation','เส้นทางพื้นฐาน','฿8,500')" data-i18n="c_card1_btn">สมัครเลย →</button>
+          </div>
+        </article>
+
+        <article class="course-card reveal" data-level="intermediate" style="transition-delay:.1s">
+          <div class="course-card-level" data-i18n="c_card2_level">ระดับ 02</div>
+          <div class="course-card-image">
+            <img src="/assets/images/course-combat.png" alt="ความพร้อมรบ">
+            <div class="card-img-overlay">
+              <div class="card-img-tag" data-i18n="c_card2_tag">ระดับกลาง</div>
+            </div>
+          </div>
+          <div class="course-card-content">
+            <h3 data-i18n="c_card2_title">ความพร้อมรบ</h3>
+            <p data-i18n="c_card2_desc">คอมโบขั้นสูง การฝึกล็อก และการซ้อมต่อสู้เบา เหมาะสำหรับผู้ที่เชี่ยวชาญพื้นฐานแล้ว</p>
+            <div class="course-curriculum">
+              <div class="curr-item"><span class="curr-dot"></span><span data-i18n="c_card2_c1">คอมโบขั้นสูง</span></div>
+              <div class="curr-item"><span class="curr-dot"></span><span data-i18n="c_card2_c2">การล็อกและท่าพลัม</span></div>
+              <div class="curr-item"><span class="curr-dot"></span><span data-i18n="c_card2_c3">การซ้อมต่อสู้เบา</span></div>
+              <div class="curr-item curr-locked"><span data-i18n="c_card2_c4">🔒 กลยุทธ์การต่อสู้ (สัปดาห์ที่ 10+)</span></div>
+            </div>
+            <div class="course-meta">
+              <span data-i18n="c_card2_meta1">⏱ 12 สัปดาห์</span>
+              <span data-i18n="c_card2_meta2">🥊 เริ่มต้นการซ้อม</span>
+            </div>
+            <div class="course-price">
+              <span class="price-num" data-i18n="c_card2_price">฿14,000</span>
+              <span class="price-period" data-i18n="c_card2_period">/ คอร์ส</span>
+            </div>
+            <button class="btn-gold course-btn" onclick="paymentCourse('combat','ความพร้อมรบ','฿14,000')" data-i18n="c_card2_btn">สมัครเลย →</button>
+          </div>
+        </article>
+
+        <article class="course-card course-card-featured reveal" data-level="professional" style="transition-delay:.2s">
+          <div class="featured-crown" data-i18n="c_card3_crown">👑 ระดับสูงสุด</div>
+          <div class="course-card-level verified" data-i18n="c_card3_level">✔ รับรองโดยมืออาชีพ</div>
+          <div class="course-card-image">
+            <img src="/assets/images/course-fighter.png" alt="ค่ายนักสู้">
+            <div class="card-img-overlay featured-overlay">
+              <div class="card-img-tag" data-i18n="c_card3_tag">อาชีพ</div>
+            </div>
+          </div>
+          <div class="course-card-content">
+            <h3 data-i18n="c_card3_title">ค่ายนักสู้</h3>
+            <p data-i18n="c_card3_desc">โปรแกรมฝึกเต็มเวลาที่เลียนแบบค่ายนักสู้อาชีพในประเทศไทย การเสริมสร้างร่างกายอย่างเข้มข้นและกลยุทธ์ขั้นสูง</p>
+            <div class="course-curriculum">
+              <div class="curr-item"><span class="curr-dot gold"></span><span data-i18n="c_card3_c1">กลยุทธ์การต่อสู้อาชีพ</span></div>
+              <div class="curr-item"><span class="curr-dot gold"></span><span data-i18n="c_card3_c2">การซ้อมเต็มรูปแบบและการล็อก</span></div>
+              <div class="curr-item"><span class="curr-dot gold"></span><span data-i18n="c_card3_c3">ความแข็งแกร่งและสมรรถภาพ</span></div>
+              <div class="curr-item"><span class="curr-dot gold"></span><span data-i18n="c_card3_c4">การเตรียมพร้อมแข่งขัน</span></div>
+            </div>
+            <div class="course-meta">
+              <span data-i18n="c_card3_meta1">⏱ ต่อเนื่อง</span>
+              <span data-i18n="c_card3_meta2">💪 เข้มข้น</span>
+            </div>
+            <div class="course-price">
+              <span class="price-num" data-i18n="c_card3_price">฿28,000</span>
+              <span class="price-period" data-i18n="c_card3_period">/ เดือน</span>
+            </div>
+            <button class="btn-gold course-btn" onclick="paymentCourse('fighter','ค่ายนักสู้','฿28,000')" data-i18n="c_card3_btn">สมัครเลย →</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- COACHES -->
+    <section class="coaches-section">
+      <div class="section-title reveal">
+        <span class="diamond-icon">◈</span>
+        <h3 data-i18n="c_coaches_title">โค้ชของคุณ</h3>
+        <div class="line"></div>
+      </div>
+      <p class="course-sub reveal" data-i18n="c_coaches_sub">นักรบที่จะนำทางคุณ</p>
+
+      <div class="coaches-grid reveal">
+        <div class="coach-card">
+          <div class="coach-img-wrap"><div class="coach-img-placeholder">🥊</div></div>
+          <div class="coach-info">
+            <h4 data-i18n="c_coach1_name">ครูสมชาย</h4>
+            <div class="coach-title" data-i18n="c_coach1_role">หัวหน้าโค้ช · พื้นฐาน</div>
+            <div class="coach-record" data-i18n="c_coach1_rec">ชนะ 48 · แพ้ 6 · แชมป์ลุมพินี</div>
+            <div class="coach-tags">
+              <span data-i18n="c_coach1_t1">ท่าทาง</span>
+              <span data-i18n="c_coach1_t2">เตะ</span>
+              <span data-i18n="c_coach1_t3">ป้องกัน</span>
+            </div>
+          </div>
+        </div>
+        <div class="coach-card">
+          <div class="coach-img-wrap"><div class="coach-img-placeholder">⚡</div></div>
+          <div class="coach-info">
+            <h4 data-i18n="c_coach2_name">ครูณัฐพงษ์</h4>
+            <div class="coach-title" data-i18n="c_coach2_role">ผู้เชี่ยวชาญการล็อก</div>
+            <div class="coach-record" data-i18n="c_coach2_rec">ชนะ 62 · แพ้ 8 · ONE Championship</div>
+            <div class="coach-tags">
+              <span data-i18n="c_coach2_t1">ล็อก</span>
+              <span data-i18n="c_coach2_t2">ศอก</span>
+              <span data-i18n="c_coach2_t3">เข่า</span>
+            </div>
+          </div>
+        </div>
+        <div class="coach-card">
+          <div class="coach-img-wrap"><div class="coach-img-placeholder">👑</div></div>
+          <div class="coach-info">
+            <h4 data-i18n="c_coach3_name">ครูประสิทธิ์</h4>
+            <div class="coach-title" data-i18n="c_coach3_role">ผู้อำนวยการค่ายโปร</div>
+            <div class="coach-record" data-i18n="c_coach3_rec">ชนะ 78 · แพ้ 4 · แชมป์โลก 3 สมัย</div>
+            <div class="coach-tags">
+              <span data-i18n="c_coach3_t1">กลยุทธ์</span>
+              <span data-i18n="c_coach3_t2">สมรรถภาพ</span>
+              <span data-i18n="c_coach3_t3">เตรียมแข่ง</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARE -->
+    <section class="compare-section">
+      <div class="section-title reveal">
+        <span class="diamond-icon">◈</span>
+        <h3 data-i18n="c_compare_title">เปรียบเทียบแต่ละคอร์ส</h3>
+        <div class="line"></div>
+      </div>
+      <div class="compare-table reveal">
+        <div class="ct-header">
+          <div class="ct-feature" data-i18n="c_ct_feature">คุณสมบัติ</div>
+          <div class="ct-col beginner" data-i18n="c_ct_col1">พื้นฐาน</div>
+          <div class="ct-col intermediate" data-i18n="c_ct_col2">ความพร้อมรบ</div>
+          <div class="ct-col pro" data-i18n="c_ct_col3">ค่ายนักสู้</div>
+        </div>
+        <div class="ct-row">
+          <div class="ct-feature" data-i18n="c_ct_duration">ระยะเวลา</div>
+          <div class="ct-col" data-i18n="c_ct_dur1">8 สัปดาห์</div>
+          <div class="ct-col" data-i18n="c_ct_dur2">12 สัปดาห์</div>
+          <div class="ct-col gold" data-i18n="c_ct_dur3">ต่อเนื่อง</div>
+        </div>
+        <div class="ct-row">
+          <div class="ct-feature" data-i18n="c_ct_size">ขนาดกลุ่มคน/คน</div>
+          <div class="ct-col">8-10 </div>
+          <div class="ct-col">6-8 </div>
+          <div class="ct-col gold">2-4 </div>
+        </div>
+        <div class="ct-row">
+          <div class="ct-feature" data-i18n="c_ct_spar">การซ้อมต่อสู้</div>
+          <div class="ct-col">✗</div>
+          <div class="ct-col" data-i18n="c_ct_spar2">เบา</div>
+          <div class="ct-col gold" data-i18n="c_ct_spar3">เต็มรูปแบบ</div>
+        </div>
+        <div class="ct-row">
+          <div class="ct-feature" data-i18n="c_ct_clinch">การฝึกล็อก</div>
+          <div class="ct-col" data-i18n="c_ct_clinch1">เบื้องต้น</div>
+          <div class="ct-col">✓</div>
+          <div class="ct-col gold" data-i18n="c_ct_clinch3">ขั้นสูง</div>
+        </div>
+        <div class="ct-row">
+          <div class="ct-feature" data-i18n="c_ct_video">วิเคราะห์วิดีโอ</div>
+          <div class="ct-col">✗</div>
+          <div class="ct-col">✓</div>
+          <div class="ct-col gold">✓</div>
+        </div>
+        <div class="ct-row">
+          <div class="ct-feature" data-i18n="c_ct_comp">เตรียมแข่งขัน</div>
+          <div class="ct-col">✗</div>
+          <div class="ct-col">✗</div>
+          <div class="ct-col gold">✓</div>
+        </div>
+        <div class="ct-row">
+          <div class="ct-feature" data-i18n="c_ct_price">ราคา</div>
+          <div class="ct-col">฿8,500</div>
+          <div class="ct-col">฿14,000</div>
+          <div class="ct-col gold">฿28,000</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testi-section">
+      <div class="section-title reveal">
+        <span class="diamond-icon">◈</span>
+        <h3 data-i18n="c_testi_title">รีวิวจากนักเรียน</h3>
+        <div class="line"></div>
+      </div>
+      <div class="testi-track reveal" id="testiTrack">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p data-i18n="c_testi_p1">"Foundation Path เปลี่ยนชีวิตผมเลย จากคนที่ไม่เคยต่อสู้ มาเป็นคนที่รู้จักตัวเองมากขึ้น"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">A</div>
+            <div>
+              <div class="testi-name">Alex K.</div>
+              <div class="testi-course" data-i18n="c_testi_t1">เส้นทางพื้นฐาน · 2024</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p data-i18n="c_testi_p2">"Combat Readiness ทำให้ผมเข้าใจมวยไทยในอีกระดับ ครูณัฐพงษ์สอนแบบที่ไม่มีที่ไหนสอน"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">M</div>
+            <div>
+              <div class="testi-name">Marcus T.</div>
+              <div class="testi-course" data-i18n="c_testi_t2">ความพร้อมรบ · 2024</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card featured-testi">
+          <div class="testi-stars">★★★★★</div>
+          <p data-i18n="c_testi_p3">"Fighter Camp คือการตัดสินใจที่ดีที่สุดในชีวิต ผมได้แข่งจริงครั้งแรกใน 6 เดือน"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">S</div>
+            <div>
+              <div class="testi-name">Sarah W.</div>
+              <div class="testi-course" data-i18n="c_testi_t3">ค่ายนักสู้ · 2023</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p data-i18n="c_testi_p4">"มาจากยุโรป เพราะอยาก train ของจริง ที่นี่คือ authentic มากที่สุดที่เคยเจอ"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">J</div>
+            <div>
+              <div class="testi-name">Jonas B.</div>
+              <div class="testi-course" data-i18n="c_testi_t4">ค่ายนักสู้ · 2024</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL -->
+  <div class="apply-modal" id="applyModal">
+    <div class="modal-backdrop" onclick="closeModal()"></div>
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-header">
+        <div class="modal-badge" id="modalBadge">ผู้เริ่มต้น</div>
+        <h2 id="modalTitle">เส้นทางพื้นฐาน</h2>
+        <p id="modalDesc">กรอกข้อมูลเพื่อสมัคร — ทีมงานจะติดต่อกลับใน 24 ชั่วโมง</p>
+      </div>
+      <div class="modal-form">
+        <div class="mf-group">
+          <label data-i18n="c_modal_name">ชื่อ - นามสกุล</label>
+          <input type="text" data-i18n-placeholder="c_modal_name_ph" placeholder="ชื่อเต็มของคุณ">
+        </div>
+        <div class="mf-group">
+          <label data-i18n="c_modal_email">อีเมล</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="mf-group">
+          <label data-i18n="c_modal_phone">เบอร์โทร</label>
+          <input type="tel" placeholder="+66 หรือเบอร์ต่างประเทศ">
+        </div>
+        <div class="mf-group">
+          <label data-i18n="c_modal_exp">ประสบการณ์การฝึก</label>
+          <select>
+            <option data-i18n="c_modal_opt1">ไม่มีประสบการณ์</option>
+            <option data-i18n="c_modal_opt2">1-2 ปี</option>
+            <option data-i18n="c_modal_opt3">3-5 ปี</option>
+            <option data-i18n="c_modal_opt4">มากกว่า 5 ปี</option>
+          </select>
+        </div>
+        <button class="btn-gold" style="width:100%;padding:16px;font-size:13px;letter-spacing:2px"
+          onclick="submitModal()" data-i18n="c_modal_submit">
+          ส่งใบสมัคร →
+        </button>
+      </div>
+      <div class="modal-success" id="modalSuccess" style="display:none">
+        <div class="success-icon">✓</div>
+        <h3 data-i18n="c_modal_ok">ส่งใบสมัครแล้ว!</h3>
+        <p data-i18n="c_modal_ok_desc">ทีมงานจะติดต่อกลับภายใน 24 ชั่วโมงครับ</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <!-- ① PAYMENT CONTAINER (โหลด payment.html เข้าไป) ═══ -->
+  <div id="paymentContainer"></div>
+
+  <!-- ② โหลด course.js พร้อม defer ═══ -->
+  <script defer src="../java/course.js"></script>
+
+  <!-- ③ LOAD PAYMENT SYSTEM ═══ -->
+  <script defer>
+  // โหลด payment.html เข้า container
+  fetch('../html/payment.html')
+    .then(r => r.text())
+    .then(html => {
+      document.getElementById('paymentContainer').innerHTML = html;
+      console.log('✓ Payment system loaded');
+     // ✅ Force re-run script ใน payment.html
+     const scripts = document.getElementById('paymentContainer').querySelectorAll('script');
+     scripts.forEach(script => {
+       if (!script.src) {
+         eval(script.textContent);
+       }
+     });
+    })
+    .catch(err => console.error('❌ Payment load error:', err));
+   </script>
+
+  <!-- ④ COURSE PAYMENT HANDLER ═══ -->
+   <script defer>
+     function paymentCourse(courseId, courseName, price) {
+       console.log('🎓 Course Payment:', { courseId, courseName, price });
+       
+       // เก็บข้อมูลคอร์ส
+       window.selectedCourse = {
+         id: courseId,
+         name: courseName,
+         price: price,
+         type: 'course'
+       };
+       
+       // เช็ค openPayment function
+       if (typeof openPayment === 'function') {
+         console.log('✓ openPayment found, opening...');
+         openPayment();
+       } else {
+         console.error('❌ openPayment not found');
+         console.log('📋 Available globals:', Object.keys(window).filter(k => k.toLowerCase().includes('payment')));
+         alert('Payment system still loading. Please wait and try again.');
+         setTimeout(() => {
+           if (typeof openPayment === 'function') {
+             openPayment();
+           }
+         }, 1000);
+       }
+     }
+   </script>
+
+</body>
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAK MUAY — Gym Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="../css/gymfinder.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <script defer src="../java/include.js"></script>
+
+  <!-- ── เพิ่มการโหลดภาษา (lang.js) ── -->
+  <script defer src="../java/lang.js"></script>
+
+  <!-- ───── PAYMENT CSS (ต้องอยู่ใน head หรือก่อน modal HTML) ───── -->
+  <style>
+  .pm-label {
+    display:block; font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+    color:rgba(255,255,255,.4); margin-bottom:7px;
+  }
+  .pm-input {
+    width:100%; box-sizing:border-box;
+    background:rgba(255,255,255,.04); border:1px solid rgba(212,175,55,.2);
+    border-radius:5px; color:#fff; font-family:'Rajdhani',sans-serif;
+    font-size:14px; padding:10px 13px;
+    outline:none; transition:border .2s;
+  }
+  .pm-input::placeholder { color:rgba(255,255,255,.2); }
+  .pm-input:focus { border-color:rgba(212,175,55,.55); background:rgba(212,175,55,.04); }
+  select.pm-input option { background:#0a0c14; color:#fff; }
+
+  .pm-primary-btn {
+    width:100%; padding:14px; background:#D4AF37; border:none; border-radius:5px;
+    font-family:'Rajdhani',sans-serif; font-size:15px; font-weight:700;
+    letter-spacing:1px; color:#0a0c14; cursor:pointer; transition:all .2s;
+  }
+  .pm-primary-btn:hover { background:#e8c44a; transform:translateY(-1px); }
+  .pm-secondary-btn {
+    padding:14px 24px; background:transparent; border:1px solid rgba(212,175,55,.3);
+    border-radius:5px; font-family:'Rajdhani',sans-serif; font-size:14px;
+    color:rgba(212,175,55,.7); cursor:pointer; transition:all .2s;
+  }
+  .pm-secondary-btn:hover { border-color:rgba(212,175,55,.6); color:#D4AF37; }
+
+  .pm-step { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .pm-step-num {
+    width:28px; height:28px; border-radius:50%;
+    border:1.5px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.05);
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:700; color:rgba(255,255,255,.3);
+    transition:all .3s;
+  }
+  .pm-step.active .pm-step-num { background:#D4AF37; border-color:#D4AF37; color:#0a0c14; }
+  .pm-step.done   .pm-step-num { background:rgba(30,200,100,.2); border-color:rgba(30,200,100,.5); color:rgba(30,200,100,.9); }
+  .pm-step-label  { font-size:10px; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,.3); transition:color .3s; }
+  .pm-step.active .pm-step-label { color:rgba(212,175,55,.8); }
+  .pm-step-line   { flex:1; height:1px; background:rgba(255,255,255,.1); margin:0 10px; margin-bottom:18px; transition:background .3s; }
+  .pm-step-line.done { background:rgba(30,200,100,.35); }
+
+  .pm-lvl-btn {
+    padding:7px 16px; border-radius:4px;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+    font-family:'Rajdhani',sans-serif; font-size:13px; color:rgba(255,255,255,.5);
+    cursor:pointer; transition:all .2s;
+  }
+  .pm-lvl-btn.active { background:rgba(212,175,55,.15); border-color:rgba(212,175,55,.4); color:#D4AF37; }
+
+  .pm-pay-tab {
+    flex:1; padding:9px 8px; border-radius:5px;
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1);
+    font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:600;
+    color:rgba(255,255,255,.45); cursor:pointer; transition:all .2s;
+  }
+  .pm-pay-tab.active { background:rgba(212,175,55,.12); border-color:rgba(212,175,55,.4); color:#D4AF37; }
+
+  .pm-crypto-btn {
+    padding:7px 16px; border-radius:4px;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+    font-family:'Rajdhani',sans-serif; font-size:13px; color:rgba(255,255,255,.5);
+    cursor:pointer; transition:all .2s;
+  }
+  .pm-crypto-btn.active { background:rgba(212,175,55,.15); border-color:rgba(212,175,55,.4); color:#D4AF37; }
+
+  /* ── Overlay toggle ── */
+  #paymentOverlay { display:none; }
+  #paymentOverlay.visible {
+    display:flex !important;
+    position:fixed; inset:0; z-index:10000;
+    background:rgba(4,5,10,.82); backdrop-filter:blur(6px);
+    align-items:center; justify-content:center;
+  }
+  #paymentModal { animation: pmSlideUp .3s cubic-bezier(.16,1,.3,1); }
+  @keyframes pmSlideUp {
+    from { opacity:0; transform:translateY(32px) scale(.97); }
+    to   { opacity:1; transform:translateY(0) scale(1); }
+  }
+  </style>
+</head>
+<body>
+
+  <div id="navbar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px;">
+      <div style="font-weight:700;color:#D4AF37;font-family:'Rajdhani',sans-serif;">NAK MUAY</div>
+      <div>
+        <button id="btn-th" onclick="setLang('th')" style="margin-right:8px;padding:6px 10px;border-radius:6px;border:1px solid rgba(212,175,55,.12);background:transparent;cursor:pointer;">ไทย</button>
+        <button id="btn-en" onclick="setLang('en')" style="padding:6px 10px;border-radius:6px;border:1px solid rgba(212,175,55,.12);background:transparent;cursor:pointer;">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-hot">Alex · CA</span>&nbsp;joined Tiger Muay Thai</span>
+      <span class="tick-item"><span class="tick-dot"></span>Seminar Tokyo <span class="tick-hot">&nbsp;SOLD OUT</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-hot">+3 New Gyms</span>&nbsp;added in Chiang Mai</span>
+      <span class="tick-item"><span class="tick-dot"></span>Fighter from Brazil checked in Phuket TT</span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-hot">PROMO −20%</span>&nbsp;Sinbi · this weekend</span>
+      <span class="tick-item"><span class="tick-dot"></span>Leon checked in <span class="tick-hot">&nbsp;Fairtex HKT</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-hot">Alex · CA</span>&nbsp;joined Tiger Muay Thai</span>
+      <span class="tick-item"><span class="tick-dot"></span>Seminar Tokyo <span class="tick-hot">&nbsp;SOLD OUT</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-hot">+3 New Gyms</span>&nbsp;added in Chiang Mai</span>
+      <span class="tick-item"><span class="tick-dot"></span>Fighter from Brazil checked in Phuket TT</span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-hot">PROMO −20%</span>&nbsp;Sinbi · this weekend</span>
+      <span class="tick-item"><span class="tick-dot"></span>Leon checked in <span class="tick-hot">&nbsp;Fairtex HKT</span></span>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="gf-hero-new">
+      <div class="gf-hero-left">
+        <div class="gf-breadcrumbs">Gym Finder &rsaquo; <span>Map View</span></div>
+        <div style="font-size:11px;letter-spacing:2px;color:rgba(212,175,55,.7);margin-bottom:6px;" data-i18n="hero_eyebrow"></div>
+        <h1 class="gf-hero-title">
+          <span data-i18n="hero_title"></span><br>
+          <span class="text-gold" data-i18n="hero_title_gold"></span>
+        </h1>
+        <p class="gf-hero-sub" data-i18n="hero_desc"></p>
+        <div class="gf-main-search">
+          <input type="text" id="heroSearch" data-i18n-placeholder="h_finder_placeholder">
+          <button class="gf-search-icon" id="heroSearchBtn">🔍</button>
+        </div>
+        <div class="gf-hero-stats">
+          <div class="stat-item"><span class="stat-icon">🌍</span><div class="stat-text"><strong>52</strong>Countries</div></div>
+          <div class="stat-item"><span class="stat-icon">🥊</span><div class="stat-text"><strong>480+</strong>Elite Gyms</div></div>
+          <div class="stat-item"><span class="stat-icon">👥</span><div class="stat-text"><strong>120K+</strong>Fighters</div></div>
+          <div class="stat-item"><span class="stat-icon">📅</span><div class="stat-text"><strong>1.8M+</strong>Training Days</div></div>
+        </div>
+      </div>
+      <div class="gf-hero-right">
+        <div class="gf-live-activity">
+          <div class="la-header"><span class="la-dot"></span> LIVE ACTIVITY</div>
+          <div class="la-list">
+            <div class="la-item"><span class="la-flag">🇺🇸</span><div class="la-info"><strong>Alex from California</strong><br>joined Tiger Muay Thai<br><span class="la-time">2m ago</span></div></div>
+            <div class="la-item"><span class="la-flag">🇯🇵</span><div class="la-info"><strong>Seminar in Tokyo</strong><br>sold out in 3 hours<br><span class="la-time">5m ago</span></div></div>
+            <div class="la-item"><span class="la-flag">🇧🇷</span><div class="la-info"><strong>Fighter from Brazil</strong><br>checked in at Phuket TT<br><span class="la-time">7m ago</span></div></div>
+          </div>
+          <button class="la-view-btn">VIEW ALL ACTIVITY</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN LAYOUT -->
+    <div class="gf-main-container">
+
+      <!-- SIDEBAR -->
+      <aside class="gf-sidebar">
+        <div class="gf-sidebar-header">
+          <h3>Filters</h3>
+          <button class="reset-btn" id="resetFiltersBtn">Reset All</button>
+        </div>
+        <div class="gf-filter-group">
+          <h4>Training Focus</h4>
+          <label><input type="checkbox" checked><span>Traditional Muay Thai</span><span class="count">310+</span></label>
+          <label><input type="checkbox"><span>Pro Fight Camp</span><span class="count">150+</span></label>
+          <label><input type="checkbox"><span>Muay Thai &amp; Fitness</span><span class="count">220+</span></label>
+        </div>
+        <div class="gf-filter-group">
+          <h4>Price Range</h4>
+          <label><input type="checkbox" checked><span>Under $30/day</span><span class="count">180+</span></label>
+          <label><input type="checkbox" checked><span>$30–$50/day</span><span class="count">210+</span></label>
+          <label><input type="checkbox"><span>$50+/day</span><span class="count">90+</span></label>
+        </div>
+        <div class="gf-filter-group">
+          <h4>Level</h4>
+          <label><input type="checkbox" checked><span>Beginner</span><span class="count">320+</span></label>
+          <label><input type="checkbox" checked><span>Intermediate</span><span class="count">280+</span></label>
+          <label><input type="checkbox"><span>Professional</span><span class="count">120+</span></label>
+        </div>
+        <button class="apply-filters-btn">Apply Filters</button>
+
+        <div class="sidebar-compare">
+          <div class="section-label-sm">Gym Compare</div>
+          <div class="compare-header-sm">
+            <span class="cg-name">Tiger MT <span class="cg-dot gold-dot"></span></span>
+            <span class="cg-name">Sinbi MT <span class="cg-dot blue-dot"></span></span>
+          </div>
+          <div class="compare-bar" id="compareBar">
+            <div class="bar-row"><div class="bar-label">Rating</div><div class="bar-track"><div class="bar-fill" data-w="98"></div></div><div class="bar-val">4.9</div></div>
+            <div class="bar-row"><div class="bar-label">Value</div><div class="bar-track"><div class="bar-fill" data-w="72"></div></div><div class="bar-val">3.6</div></div>
+            <div class="bar-row"><div class="bar-label">Facility</div><div class="bar-track"><div class="bar-fill" data-w="95"></div></div><div class="bar-val">4.8</div></div>
+            <div class="bar-row"><div class="bar-label">Coaching</div><div class="bar-track"><div class="bar-fill" data-w="99"></div></div><div class="bar-val">5.0</div></div>
+            <div class="bar-row"><div class="bar-label">Rating</div><div class="bar-track"><div class="bar-fill b" data-w="96"></div></div><div class="bar-val blue-val">4.8</div></div>
+            <div class="bar-row"><div class="bar-label">Value</div><div class="bar-track"><div class="bar-fill b" data-w="90"></div></div><div class="bar-val blue-val">4.5</div></div>
+            <div class="bar-row"><div class="bar-label">Facility</div><div class="bar-track"><div class="bar-fill b" data-w="80"></div></div><div class="bar-val blue-val">4.0</div></div>
+            <div class="bar-row"><div class="bar-label">Coaching</div><div class="bar-track"><div class="bar-fill b" data-w="86"></div></div><div class="bar-val blue-val">4.3</div></div>
+          </div>
+        </div>
+
+        <div class="sidebar-rank">
+          <div class="section-label-sm">Top Ranked</div>
+          <div class="rank-list">
+            <div class="rank-item top" onclick="selectGym(0)">
+              <div class="rank-num gold">1</div><div class="rank-avatar">TM</div>
+              <div class="rank-info"><div class="rank-name">Tiger MT</div><div class="rank-sub">Phuket · 320</div></div>
+              <div class="rank-score">4.9★</div>
+            </div>
+            <div class="rank-item top" onclick="selectGym(2)">
+              <div class="rank-num silver">2</div><div class="rank-avatar">SB</div>
+              <div class="rank-info"><div class="rank-name">Sinbi MT</div><div class="rank-sub">Rawai · 156</div></div>
+              <div class="rank-score">4.8★</div>
+            </div>
+            <div class="rank-item top" onclick="selectGym(1)">
+              <div class="rank-num bronze">3</div><div class="rank-avatar">PT</div>
+              <div class="rank-info"><div class="rank-name">Phuket TT</div><div class="rank-sub">Chalong · 198</div></div>
+              <div class="rank-score">4.7★</div>
+            </div>
+            <div class="rank-item" onclick="selectGym(3)">
+              <div class="rank-num plain">4</div><div class="rank-avatar dim-av">FT</div>
+              <div class="rank-info"><div class="rank-name">Fight Team</div><div class="rank-sub">Chalong · 102</div></div>
+              <div class="rank-score dim-sc">4.6★</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CONTENT AREA -->
+      <div class="gf-content-area">
+
+        <div class="gf-map-wrapper">
+          <div class="gf-map-header">
+            <div class="map-tabs">
+              <button id="mapTabMap" class="active">Map View</button>
+              <button id="mapTabList">List View</button>
+              <button id="mapTabHeat">Heatmap</button>
+            </div>
+            <div class="gf-map-count">Showing <strong id="mapGymCount">4</strong> gyms in area</div>
+          </div>
+          <div id="leafletMap" class="new-map-style"></div>
+          <div id="gymListView" style="display:none; height:380px; overflow-y:auto;">
+            <div id="gymListItems"></div>
+          </div>
+          <div class="gf-map-ctrl">
+            <div class="gmc-label">Search Radius</div>
+            <div class="gmc-slider-row">
+              <span>1 km</span>
+              <span id="radiusVal" class="gmc-val">10 km</span>
+            </div>
+            <input type="range" class="gmc-slider" min="1" max="50" value="10" id="radiusSlider">
+            <div class="gmc-divider"></div>
+            <div class="gmc-label">Filter</div>
+            <label class="gmc-check"><input type="checkbox" checked class="map-filter-check" id="filterPro"> Pro Verified</label>
+            <label class="gmc-check"><input type="checkbox" checked class="map-filter-check" id="filterChamp"> Championship</label>
+          </div>
+          <div class="gf-map-zoom">
+            <button class="gf-zoom-btn" id="zoomIn">+</button>
+            <button class="gf-zoom-btn" id="zoomOut">−</button>
+          </div>
+        </div>
+
+        <!-- GYM DETAIL PANEL -->
+        <div class="gf-detail-panel" id="gymDetailPanel">
+          <div class="gf-dp-header">
+            <div>
+              <div id="dpBadge" class="gf-badge gf-badge-pro" style="display:none;"></div>
+              <h2 id="dpName" class="gf-dp-name"></h2>
+              <div id="dpLoc" class="gf-dp-loc"></div>
+            </div>
+            <div class="gf-dp-rating-block">
+              <span class="gf-dp-star">⭐</span>
+              <span id="dpRating" class="gf-dp-rating-val"></span>
+              <span id="dpReviews" class="gf-dp-reviews"></span>
+            </div>
+          </div>
+          <div id="dpTags" class="gf-dp-tags"></div>
+          <div class="gf-dp-img-wrap">
+            <img id="dpImg" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none'">
+          </div>
+          <p id="dpDesc" class="gf-dp-desc"></p>
+          <div class="gf-dp-meta-row">
+            <div>
+              <div class="gf-dp-meta-label">Amenities</div>
+              <div id="dpAmenities" class="gf-dp-amenities"></div>
+            </div>
+            <div>
+              <div class="gf-dp-meta-label">Levels</div>
+              <div id="dpLevels" class="gf-dp-levels"></div>
+            </div>
+            <div>
+              <div class="gf-dp-meta-label">Price From</div>
+              <div class="gf-dp-price"><span id="dpPrice"></span><span class="gf-dp-per">/day</span></div>
+            </div>
+          </div>
+
+          <!-- INLINE BOOKING -->
+          <div class="booking-panel">
+            <div class="bp-title">Quick Book</div>
+            <div class="bp-body">
+              <div class="bp-left">
+                <div class="bp-label">Select Date</div>
+                <div class="cal-grid" id="calGrid"></div>
+                <div class="bp-label" style="margin-top:12px;">Package</div>
+                <div class="pkg-options">
+                  <div class="pkg selected" onclick="selectPkg(this)">
+                    <div><div class="pkg-name">Day Pass</div><div class="pkg-desc">Single session</div></div>
+                    <div class="pkg-price">$30</div>
+                  </div>
+                  <div class="pkg" onclick="selectPkg(this)">
+                    <div><div class="pkg-name">Weekly</div><div class="pkg-desc">6 days training</div></div>
+                    <div class="pkg-price">$160</div>
+                  </div>
+                  <div class="pkg" onclick="selectPkg(this)">
+                    <div><div class="pkg-name">Monthly</div><div class="pkg-desc">Full camp access</div></div>
+                    <div class="pkg-price">$550</div>
+                  </div>
+                </div>
+                <!-- ✅ Book Now เปิด Payment Modal -->
+                <button class="book-btn" onclick="openPayment()" data-i18n="c_modal_submit">Book Now →</button>
+              </div>
+              <div class="bp-right">
+                <div class="bp-label">Summary</div>
+                <div class="bp-summary">
+                  <div class="bp-sum-row"><span class="bp-sum-label">Gym</span><span class="bp-sum-val" id="bookGymName">—</span></div>
+                  <div class="bp-sum-row"><span class="bp-sum-label">Date</span><span class="bp-sum-val" id="selectedDate">May 15</span></div>
+                  <div class="bp-sum-row"><span class="bp-sum-label">Package</span><span class="bp-sum-val bp-gold" id="selectedPkg">Day Pass</span></div>
+                  <div class="bp-sum-total">
+                    <div class="bp-sum-label">Total</div>
+                    <div class="bp-sum-price" id="totalPrice">$30</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="gf-dp-cta">View Full Profile →</button>
+        </div>
+
+        <div class="gf-section-head">
+          <div class="gf-section-title"><span class="gf-star">✦</span> Featured Gyms</div>
+        </div>
+        <div class="gf-feat-grid" id="featuredGrid"></div>
+
+      </div><!-- /.gf-content-area -->
+    </div><!-- /.gf-main-container -->
+  </main>
+
+  <div id="footer"></div>
+
+  <!-- ① โหลด gymfinder.js ก่อน — ต้องได้ GYM_DATA และ activeGymId ก่อน -->
+  <script src="../java/gymfinder.js"></script>
+
+  <!-- เรียก initLang หลัง DOM โหลดเพื่อใช้การแปล -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof initLang === 'function') initLang();
+    });
+  </script>
+
+  <!-- ② PAYMENT MODAL HTML — อยู่หลัง gymfinder.js เสมอ -->
+  <div id="paymentOverlay">
+    <div id="paymentModal" style="
+      font-family:'Rajdhani',sans-serif;
+      background:#0a0c14;
+      border:1px solid rgba(212,175,55,.28);
+      border-radius:8px;
+      width:min(620px,94vw);
+      max-height:90vh;
+      overflow-y:auto;
+      box-shadow:0 32px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(212,175,55,.08);
+      position:relative;
+    ">
+      <!-- TOP BAR -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 28px 16px;border-bottom:1px solid rgba(212,175,55,.12);">
+        <div>
+          <div style="font-size:10px;letter-spacing:3px;color:rgba(212,175,55,.6);text-transform:uppercase;margin-bottom:4px;">Secure Checkout</div>
+          <div style="font-size:22px;font-weight:700;color:#fff;" id="pmTitle">Complete Your Booking</div>
+        </div>
+        <button onclick="closePayment()" style="
+          background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+          color:rgba(255,255,255,.5);width:36px;height:36px;border-radius:50%;
+          font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;
+        " onmouseover="this.style.background='rgba(212,175,55,.15)';this.style.color='#D4AF37'"
+           onmouseout="this.style.background='rgba(255,255,255,.06)';this.style.color='rgba(255,255,255,.5)'">✕</button>
+      </div>
+
+      <!-- ORDER SUMMARY STRIP -->
+      <div style="display:flex;border-bottom:1px solid rgba(212,175,55,.1);background:rgba(212,175,55,.04);">
+        <div style="flex:1;padding:14px 28px;border-right:1px solid rgba(212,175,55,.1);">
+          <div style="font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.35);text-transform:uppercase;margin-bottom:3px;">Gym</div>
+          <div style="font-size:14px;font-weight:700;color:#fff;" id="pmGymName">—</div>
+        </div>
+        <div style="flex:1;padding:14px 20px;border-right:1px solid rgba(212,175,55,.1);">
+          <div style="font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.35);text-transform:uppercase;margin-bottom:3px;">Date</div>
+          <div style="font-size:14px;font-weight:700;color:#fff;" id="pmDate">—</div>
+        </div>
+        <div style="flex:1;padding:14px 20px;border-right:1px solid rgba(212,175,55,.1);">
+          <div style="font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.35);text-transform:uppercase;margin-bottom:3px;">Package</div>
+          <div style="font-size:14px;font-weight:700;color:#D4AF37;" id="pmPkg">—</div>
+        </div>
+        <div style="flex:1;padding:14px 20px;">
+          <div style="font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.35);text-transform:uppercase;margin-bottom:3px;">Total</div>
+          <div style="font-size:18px;font-weight:700;color:#D4AF37;" id="pmTotal">—</div>
+        </div>
+      </div>
+
+      <!-- STEPS -->
+      <div style="display:flex;align-items:center;padding:18px 28px 0;">
+        <div class="pm-step active" id="pmStep1Dot"><div class="pm-step-num">1</div><div class="pm-step-label">Contact</div></div>
+        <div class="pm-step-line" id="pmLine1"></div>
+        <div class="pm-step" id="pmStep2Dot"><div class="pm-step-num">2</div><div class="pm-step-label">Payment</div></div>
+        <div class="pm-step-line" id="pmLine2"></div>
+        <div class="pm-step" id="pmStep3Dot"><div class="pm-step-num">3</div><div class="pm-step-label">Confirm</div></div>
+      </div>
+
+      <!-- STEP 1 : CONTACT -->
+      <div id="pmPage1" style="padding:24px 28px 28px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+          <div><label class="pm-label">First Name *</label><input id="pmFirst" type="text" placeholder="John" class="pm-input"></div>
+          <div><label class="pm-label">Last Name *</label><input id="pmLast" type="text" placeholder="Doe" class="pm-input"></div>
+        </div>
+        <div style="margin-bottom:16px;">
+          <label class="pm-label">Email Address *</label>
+          <input id="pmEmail" type="email" placeholder="you@example.com" class="pm-input">
+          <div id="pmEmailErr" style="display:none;font-size:11px;color:#e05050;margin-top:4px;">Please enter a valid email address.</div>
+        </div>
+        <div style="margin-bottom:16px;">
+          <label class="pm-label">Phone Number</label>
+          <div style="display:flex;gap:8px;">
+            <select id="pmCountryCode" class="pm-input" style="width:110px;flex-shrink:0;">
+              <option value="+66">🇹🇭 +66</option>
+              <option value="+1">🇺🇸 +1</option>
+              <option value="+44">🇬🇧 +44</option>
+              <option value="+81">🇯🇵 +81</option>
+              <option value="+55">🇧🇷 +55</option>
+              <option value="+86">🇨🇳 +86</option>
+              <option value="+49">🇩🇪 +49</option>
+              <option value="+33">🇫🇷 +33</option>
+              <option value="+61">🇦🇺 +61</option>
+            </select>
+            <input id="pmPhone" type="tel" placeholder="812 345 6789" class="pm-input" style="flex:1;">
+          </div>
+        </div>
+        <div style="margin-bottom:24px;">
+          <label class="pm-label">Experience Level</label>
+          <div style="display:flex;gap:10px;margin-top:6px;">
+            <button class="pm-lvl-btn active" onclick="selectLevel(this,'Beginner')">Beginner</button>
+            <button class="pm-lvl-btn" onclick="selectLevel(this,'Intermediate')">Intermediate</button>
+            <button class="pm-lvl-btn" onclick="selectLevel(this,'Professional')">Professional</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+          <input type="checkbox" id="pmNewsletter" style="accent-color:#D4AF37;width:15px;height:15px;">
+          <label for="pmNewsletter" style="font-size:12px;color:rgba(255,255,255,.45);cursor:pointer;">Receive training tips and promotions from NAK MUAY</label>
+        </div>
+        <button onclick="pmNext(1)" class="pm-primary-btn">Continue to Payment →</button>
+      </div>
+
+      <!-- STEP 2 : PAYMENT -->
+      <div id="pmPage2" style="display:none;padding:24px 28px 28px;">
+        <div style="display:flex;gap:8px;margin-bottom:22px;">
+          <button class="pm-pay-tab active" onclick="selectPayTab(this,'card')">💳 Card</button>
+          <button class="pm-pay-tab" onclick="selectPayTab(this,'promptpay')">🇹🇭 PromptPay</button>
+          <button class="pm-pay-tab" onclick="selectPayTab(this,'paypal')">🅿 PayPal</button>
+          <button class="pm-pay-tab" onclick="selectPayTab(this,'crypto')">₿ Crypto</button>
+        </div>
+
+        <!-- Card -->
+        <div id="payCard">
+          <div style="margin-bottom:16px;">
+            <label class="pm-label">Cardholder Name *</label>
+            <input id="pmCardName" type="text" placeholder="JOHN DOE" class="pm-input" style="text-transform:uppercase;letter-spacing:1px;">
+          </div>
+          <div style="margin-bottom:16px;">
+            <label class="pm-label">Card Number *</label>
+            <div style="position:relative;">
+              <input id="pmCardNum" type="text" placeholder="1234 5678 9012 3456" maxlength="19" class="pm-input" oninput="fmtCard(this)">
+              <div style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:18px;" id="cardBrand">💳</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+            <div><label class="pm-label">Expiry Date *</label><input id="pmExpiry" type="text" placeholder="MM / YY" maxlength="7" class="pm-input" oninput="fmtExpiry(this)"></div>
+            <div><label class="pm-label">CVV *</label><input id="pmCVV" type="password" placeholder="•••" maxlength="4" class="pm-input"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(212,175,55,.05);border:1px solid rgba(212,175,55,.12);border-radius:5px;margin-bottom:20px;">
+            <span style="font-size:16px;">🔒</span>
+            <span style="font-size:11px;color:rgba(255,255,255,.4);line-height:1.5;">Your payment is encrypted with 256-bit SSL. Card details are never stored on our servers.</span>
+          </div>
+        </div>
+
+        <!-- PromptPay -->
+        <div id="payPromptpay" style="display:none;text-align:center;padding:10px 0 24px;">
+          <div style="font-size:12px;color:rgba(255,255,255,.45);margin-bottom:16px;">Scan QR code with any Thai banking app</div>
+          <div style="width:180px;height:180px;margin:0 auto 16px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:60px;">📲</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.35);">QR expires in <span style="color:#D4AF37;" id="ppTimer">09:59</span></div>
+          <div style="margin-top:12px;font-size:12px;color:rgba(255,255,255,.4);">Or transfer to: <strong style="color:#D4AF37;">066-xxx-xxxx</strong></div>
+        </div>
+
+        <!-- PayPal -->
+        <div id="payPaypal" style="display:none;text-align:center;padding:20px 0 28px;">
+          <div style="font-size:40px;margin-bottom:12px;">🅿</div>
+          <div style="font-size:14px;color:rgba(255,255,255,.55);margin-bottom:20px;">You will be redirected to PayPal to complete your payment securely.</div>
+          <div style="display:inline-block;background:#003087;color:#fff;padding:12px 32px;border-radius:24px;font-size:15px;font-weight:700;cursor:pointer;">Pay with PayPal</div>
+        </div>
+
+        <!-- Crypto -->
+        <div id="payCrypto" style="display:none;padding:10px 0 24px;">
+          <div style="font-size:12px;color:rgba(255,255,255,.45);margin-bottom:16px;">Select cryptocurrency</div>
+          <div style="display:flex;gap:10px;margin-bottom:20px;" id="cryptoBtnRow">
+            <button class="pm-crypto-btn active" onclick="selectCrypto(this)">₿ BTC</button>
+            <button class="pm-crypto-btn" onclick="selectCrypto(this)">Ξ ETH</button>
+            <button class="pm-crypto-btn" onclick="selectCrypto(this)">◎ SOL</button>
+            <button class="pm-crypto-btn" onclick="selectCrypto(this)">✪ USDT</button>
+          </div>
+          <div style="padding:16px;background:rgba(212,175,55,.06);border:1px solid rgba(212,175,55,.15);border-radius:6px;font-size:12px;color:rgba(255,255,255,.5);">
+            Send exactly <strong style="color:#D4AF37;" id="cryptoAmt">0.000312 BTC</strong> to address:<br>
+            <div style="margin-top:8px;font-size:10px;font-family:'JetBrains Mono',monospace;color:rgba(212,175,55,.7);word-break:break-all;">bc1qxy2kgdygjrsqtzq2n0yrf249</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;">
+          <button onclick="pmBack()" class="pm-secondary-btn">← Back</button>
+          <button onclick="pmNext(2)" class="pm-primary-btn" style="flex:1;">Confirm Booking →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 : SUCCESS -->
+      <div id="pmPage3" style="display:none;padding:40px 28px 44px;text-align:center;">
+        <div style="width:72px;height:72px;border-radius:50%;background:rgba(30,200,100,.12);border:2px solid rgba(30,200,100,.4);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:32px;">✅</div>
+        <div style="font-size:24px;font-weight:700;color:#fff;margin-bottom:8px;">Booking Confirmed!</div>
+        <div id="pmSuccessLine" style="font-size:14px;color:rgba(255,255,255,.5);margin-bottom:28px;">—</div>
+        <div style="display:inline-block;padding:18px 28px;background:rgba(212,175,55,.07);border:1px solid rgba(212,175,55,.2);border-radius:7px;margin-bottom:28px;text-align:left;min-width:280px;">
+          <div style="font-size:10px;letter-spacing:2px;color:rgba(212,175,55,.6);text-transform:uppercase;margin-bottom:12px;">Booking Reference</div>
+          <div id="pmRef" style="font-size:22px;font-weight:700;color:#D4AF37;font-family:'JetBrains Mono',monospace;letter-spacing:4px;">NM-000000</div>
+          <div style="margin-top:12px;font-size:11px;color:rgba(255,255,255,.35);">Confirmation sent to <span id="pmEmailConf" style="color:rgba(255,255,255,.6);">—</span></div>
+        </div>
+        <div><button onclick="closePayment()" class="pm-primary-btn" style="min-width:200px;">Done ✓</button></div>
+      </div>
+
+    </div><!-- /#paymentModal -->
+  </div><!-- /#paymentOverlay -->
+
+  <!-- ③ PAYMENT JS — อยู่หลัง modal HTML และหลัง gymfinder.js -->
+  <script>
+  (function() {
+    let pmPayMethod = 'card';
+    let ppTimerInterval = null;
+
+    window.openPayment = function() {
+      const gym  = (typeof GYM_DATA !== 'undefined') ? GYM_DATA.find(g => g.id === activeGymId) : null;
+      const pkg  = document.getElementById('selectedPkg')?.textContent  || 'Day Pass';
+      const date = document.getElementById('selectedDate')?.textContent || '—';
+      const tot  = document.getElementById('totalPrice')?.textContent   || '$30';
+
+      document.getElementById('pmGymName').textContent = gym?.name || '—';
+      document.getElementById('pmDate').textContent    = date;
+      document.getElementById('pmPkg').textContent     = pkg;
+      document.getElementById('pmTotal').textContent   = tot;
+
+      /* reset form fields */
+      ['pmFirst','pmLast','pmEmail','pmPhone','pmCardName','pmCardNum','pmExpiry','pmCVV'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.getElementById('pmEmailErr').style.display = 'none';
+      document.querySelectorAll('.pm-lvl-btn').forEach((b,i) => b.classList.toggle('active', i===0));
+      pmPayMethod = 'card';
+      document.querySelectorAll('.pm-pay-tab').forEach((b,i) => b.classList.toggle('active', i===0));
+      ['payCard','payPromptpay','payPaypal','payCrypto'].forEach((id,i) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = i === 0 ? '' : 'none';
+      });
+
+      pmGoPage(1);
+      document.getElementById('paymentOverlay').classList.add('visible');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closePayment = function() {
+      document.getElementById('paymentOverlay').classList.remove('visible');
+      document.body.style.overflow = '';
+      clearInterval(ppTimerInterval);
+    };
+
+    document.getElementById('paymentOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closePayment();
+    });
+
+    function pmGoPage(n) {
+      [1,2,3].forEach(i => {
+        document.getElementById('pmPage' + i).style.display = i === n ? '' : 'none';
+        const dot = document.getElementById('pmStep' + i + 'Dot');
+        dot.className = 'pm-step' + (i < n ? ' done' : i === n ? ' active' : '');
+      });
+      [1,2].forEach(i => {
+        const line = document.getElementById('pmLine' + i);
+        line.className = 'pm-step-line' + (i < n ? ' done' : '');
+      });
+    }
+
+    window.pmNext = function(from) {
+      if (from === 1) {
+        const first = document.getElementById('pmFirst').value.trim();
+        const email = document.getElementById('pmEmail').value.trim();
+        const errEl = document.getElementById('pmEmailErr');
+        const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+        errEl.style.display = (email && !emailOk) ? '' : 'none';
+        if (!first || !email || !emailOk) {
+          if (typeof showToast === 'function') showToast('Please fill in required fields', 'cyan', 2000);
+          return;
+        }
+        pmGoPage(2);
+      } else if (from === 2) {
+        if (pmPayMethod === 'card') {
+          const num  = document.getElementById('pmCardNum').value.replace(/\s/g,'');
+          const name = document.getElementById('pmCardName').value.trim();
+          const exp  = document.getElementById('pmExpiry').value.trim();
+          const cvv  = document.getElementById('pmCVV').value.trim();
+          if (!name || num.length < 16 || exp.length < 5 || cvv.length < 3) {
+            if (typeof showToast === 'function') showToast('Please complete all card details', 'cyan', 2000);
+            return;
+          }
+        }
+        clearInterval(ppTimerInterval);
+        pmGoPage(3);
+
+        const gym   = (typeof GYM_DATA !== 'undefined') ? GYM_DATA.find(g => g.id === activeGymId) : null;
+        const ref   = 'NM-' + Math.floor(100000 + Math.random()*900000);
+        const pkg   = document.getElementById('pmPkg').textContent;
+        const date  = document.getElementById('pmDate').textContent;
+        const email = document.getElementById('pmEmail').value.trim();
+
+        document.getElementById('pmRef').textContent         = ref;
+        document.getElementById('pmEmailConf').textContent   = email;
+        document.getElementById('pmSuccessLine').textContent = pkg + ' at ' + (gym?.name || '—') + ' · ' + date;
+
+        if (typeof showToast === 'function') showToast('✅ Booking confirmed! Ref: ' + ref, 'gold', 4000);
+      }
+    };
+
+    window.pmBack = function() { pmGoPage(1); };
+
+    window.selectLevel = function(el, lvl) {
+      document.querySelectorAll('.pm-lvl-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    };
+
+    window.selectPayTab = function(el, method) {
+      document.querySelectorAll('.pm-pay-tab').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      pmPayMethod = method;
+      const map = { card:'payCard', promptpay:'payPromptpay', paypal:'payPaypal', crypto:'payCrypto' };
+      Object.entries(map).forEach(([k,id]) => {
+        const d = document.getElementById(id);
+        if (d) d.style.display = k === method ? '' : 'none';
+      });
+      if (method === 'promptpay') startPPTimer();
+      else clearInterval(ppTimerInterval);
+    };
+
+    function startPPTimer() {
+      let s = 599;
+      clearInterval(ppTimerInterval);
+      ppTimerInterval = setInterval(() => {
+        s--;
+        const el = document.getElementById('ppTimer');
+        if (el) el.textContent = String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+        if (s <= 0) clearInterval(ppTimerInterval);
+      }, 1000);
+    }
+
+    window.fmtCard = function(el) {
+      let v = el.value.replace(/\D/g,'').slice(0,16);
+      el.value = v.replace(/(.{4})/g,'$1 ').trim();
+      const brand = document.getElementById('cardBrand');
+      if (!brand) return;
+      brand.textContent = v.startsWith('4') ? '💙' : /^5[1-5]/.test(v) ? '❤️' : (v.startsWith('34')||v.startsWith('37')) ? '💚' : '💳';
+    };
+
+    window.fmtExpiry = function(el) {
+      let v = el.value.replace(/\D/g,'').slice(0,4);
+      if (v.length >= 3) v = v.slice(0,2) + ' / ' + v.slice(2);
+      el.value = v;
+    };
+
+    window.selectCrypto = function(el) {
+      document.querySelectorAll('.pm-crypto-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    };
+
+  })();
+  </script>
+
+</body>
+</html>

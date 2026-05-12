@@ -1,0 +1,50 @@
+<!--
+  ═══════════════════════════════════════════════════════
+  NAK MUAY — GymFinder Map Section (Leaflet.js version)
+  ═══════════════════════════════════════════════════════
+-->
+
+<!-- MAP PANEL (Leaflet version) — replaces old gf-map-panel -->
+<div class="gf-map-panel">
+
+  <div class="gf-map-tabs">
+    <div class="gf-map-tab active" id="mapTabMap">MAP VIEW</div>
+    <div class="gf-map-tab" id="mapTabList">LIST VIEW</div>
+    <div class="gf-map-tab" id="mapTabHeat">HEATMAP</div>
+  </div>
+
+  <!-- Leaflet map container -->
+  <div id="leafletMap" style="flex:1; min-height:380px; z-index:1;"></div>
+
+  <!-- List view (hidden by default) -->
+  <div id="gymListView" style="flex:1; min-height:380px; overflow-y:auto; display:none; padding:0;">
+    <div id="gymListItems"></div>
+  </div>
+
+  <div class="gf-map-ctrl">
+    <div class="gmc-label">SEARCH RADIUS</div>
+    <div class="gmc-slider-row">
+      <span>1 km</span>
+      <span id="radiusVal" class="gmc-val">10 km</span>
+    </div>
+    <input type="range" class="gmc-slider" min="1" max="50" value="10" id="radiusSlider">
+    <div class="gmc-divider"></div>
+    <div class="gmc-label">FILTER</div>
+    <label class="gmc-check">
+      <input type="checkbox" checked class="map-filter-check" id="filterPro"> PRO VERIFIED
+    </label>
+    <label class="gmc-check">
+      <input type="checkbox" checked class="map-filter-check" id="filterChamp"> CHAMPIONSHIP LEVEL
+    </label>
+  </div>
+
+  <div class="gf-map-zoom">
+    <button class="gf-zoom-btn" id="zoomIn">+</button>
+    <button class="gf-zoom-btn" id="zoomOut">−</button>
+  </div>
+
+  <div class="gf-map-count">
+    Showing <strong id="mapGymCount">4</strong> gyms in area
+  </div>
+
+</div>

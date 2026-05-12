@@ -1,0 +1,453 @@
+<section class="hero">
+
+  <div class="hero-left">
+
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      <span data-i18n="hero_eyebrow">Disciplined Prestige</span>
+      <span class="hero-eyebrow-dot"></span>
+    </div>
+
+    <h1 class="hero-title">
+      <span data-i18n="hero_title">จิตวิญญาณ</span><br>
+      <span class="hero-title-gold" data-i18n="hero_title_gold">แห่งประเทศไทย</span>
+    </h1>
+
+    <p class="hero-desc" data-i18n="hero_desc">
+      "เชิดชูตำนาน สร้างนิยามแห่งศักยภาพ สัมผัสศิลปะแห่งอาวุธทั้งแปดอย่างแท้จริง ผ่านการฝึกระดับเอลีตและรากเหง้าวัฒนธรรมอันทรงคุณค่า"
+    </p>
+
+    <div class="hero-buttons">
+      <a href="/html/Course.html" class="btn-gold" data-i18n="hero_btn_course">ดูคอร์ส</a>
+      <button class="btn-outline" id="watchFilmBtn">
+        <span class="play-ring"></span>
+        <span data-i18n="hero_btn_video">ดูวิดีโอ</span>
+      </button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-label" data-i18n="stat_gyms">ยิมในประเทศไทย</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">80+</div>
+        <div class="stat-label" data-i18n="stat_countries">ประเทศทั่วโลก</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">2,400+</div>
+        <div class="stat-label" data-i18n="stat_students">นักเรียนมวย</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hero-right">
+    <div class="frame-corner fc-tl"></div>
+    <div class="frame-corner fc-tr"></div>
+    <div class="frame-corner fc-bl"></div>
+    <div class="frame-corner fc-br"></div>
+    <div class="frame-border"></div>
+
+    <video class="hero-video" autoplay muted loop playsinline poster="/assets/images/hero.png">
+      <source src="/assets/videos/hero.mp4" type="video/mp4">
+    </video>
+    <img src="/assets/images/hero.png" alt="Muay Thai" class="hero-img-fallback">
+
+    <div class="video-overlay"></div>
+
+    <div class="video-label">
+      <div class="video-label-dot"></div>
+      <div>
+        <div class="video-label-title">NAK MUAY · VDO</div>
+        <div class="video-label-sub">SWU ASOKE · Bangkok</div>
+      </div>
+    </div>
+
+    <div class="video-play-hover" id="openFilmBtn">
+      <div class="play-big"></div>
+    </div>
+  </div>
+
+  <div class="film-modal" id="filmModal">
+    <div class="film-modal-inner">
+      <button class="film-modal-close" id="closeFilmBtn">✕</button>
+      <iframe
+        id="filmIframe"
+        src=""
+        data-src="https://youtu.be/GkiPx9fo7hs?si=Hpeo9aEzk_quFwgw"
+        frameborder="0"
+        allow="autoplay; fullscreen"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+
+</section>
+
+<style>
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  overflow: hidden;
+  background: #07090f;
+  padding: 0 3rem 0 4rem;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: calc(50% - 100px);
+  width: 200px;
+  background: linear-gradient(to right, #07090f 0%, transparent 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ── LEFT ── */
+.hero-left {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  padding: 5rem 2rem 3rem 0;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Lexend', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: #c9a227;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: heroFadeUp 0.6s ease 0.1s forwards;
+}
+.hero-eyebrow-dot {
+  display: inline-block;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #c9a227;
+  animation: heroPulse 2s ease-in-out infinite;
+}
+
+.hero-title {
+  font-family: 'Noto Serif', serif;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  font-weight: 400;
+  color: #f0ece0;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.5rem 0;
+  opacity: 0;
+  animation: heroFadeUp 0.6s ease 0.25s forwards;
+}
+.hero-title-gold {
+  font-weight: 700;
+  color: #c9a227;
+  letter-spacing: 0.05em;
+  display: block;
+}
+
+.hero-desc {
+  font-family: 'Lexend', sans-serif;
+  font-size: 14px;
+  color: rgba(200,195,175,0.7);
+  line-height: 1.85;
+  border-left: 2px solid #c9a227;
+  padding-left: 1rem;
+  margin: 0 0 2rem 0;
+  max-width: 340px;
+  opacity: 0;
+  animation: heroFadeUp 0.6s ease 0.4s forwards;
+}
+
+/* ── BUTTONS ── */
+.hero-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: heroFadeUp 0.6s ease 0.55s forwards;
+}
+
+.play-ring {
+  display: inline-block;
+  width: 18px; height: 18px;
+  border: 1px solid #c9a227;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+.play-ring::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 52%;
+  transform: translate(-50%, -50%);
+  border-left: 7px solid #c9a227;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+
+/* ── STATS ── */
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(201,162,39,0.15);
+  opacity: 0;
+  animation: heroFadeUp 0.6s ease 0.7s forwards;
+}
+.stat-num {
+  font-family: 'Noto Serif', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #c9a227;
+  line-height: 1;
+}
+.stat-label {
+  font-family: 'Lexend', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(200,195,175,0.4);
+  margin-top: 4px;
+}
+.stat-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(201,162,39,0.18);
+  flex-shrink: 0;
+}
+
+/* ── RIGHT VIDEO ── */
+.hero-right {
+  position: relative;
+  height: calc(100vh - 140px);
+  max-height: 680px;
+  min-height: 400px;
+  margin: 2.5rem 0 2.5rem 1.5rem;
+  opacity: 0;
+  animation: heroFadeIn 0.8s ease 0.4s forwards;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+}
+
+.hero-img-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 0;
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(to right,  rgba(7,9,15,0.6) 0%, transparent 35%),
+    linear-gradient(to top,    rgba(7,9,15,0.55) 0%, transparent 40%),
+    linear-gradient(to bottom, rgba(7,9,15,0.25) 0%, transparent 25%);
+}
+
+.frame-border {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(201,162,39,0.3);
+  z-index: 4;
+  pointer-events: none;
+}
+.frame-corner {
+  position: absolute;
+  width: 18px; height: 18px;
+  z-index: 5;
+}
+.fc-tl { top:-1px;    left:-1px;   border-top:2px solid #c9a227; border-left:2px solid #c9a227; }
+.fc-tr { top:-1px;    right:-1px;  border-top:2px solid #c9a227; border-right:2px solid #c9a227; }
+.fc-bl { bottom:-1px; left:-1px;   border-bottom:2px solid #c9a227; border-left:2px solid #c9a227; }
+.fc-br { bottom:-1px; right:-1px;  border-bottom:2px solid #c9a227; border-right:2px solid #c9a227; }
+
+.video-label {
+  position: absolute;
+  bottom: 1.25rem; left: 1rem;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(7,9,15,0.65);
+  border-left: 2px solid #c9a227;
+  padding: 8px 14px;
+  backdrop-filter: blur(6px);
+}
+.video-label-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #c9a227;
+  animation: heroPulse 1.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+.video-label-title {
+  font-family: 'Lexend', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c9a227;
+}
+.video-label-sub {
+  font-family: 'Lexend', sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: rgba(200,195,175,0.4);
+  margin-top: 3px;
+}
+
+.video-play-hover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.hero-right:hover .video-play-hover { opacity: 1; }
+
+.play-big {
+  width: 64px; height: 64px;
+  border: 2px solid rgba(201,162,39,0.8);
+  border-radius: 50%;
+  background: rgba(7,9,15,0.5);
+  backdrop-filter: blur(6px);
+  position: relative;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.play-big:hover { transform: scale(1.1); border-color: #c9a227; }
+.play-big::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 54%;
+  transform: translate(-50%, -50%);
+  border-left: 20px solid #c9a227;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+}
+
+/* ── MODAL ── */
+.film-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,0.9);
+  backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+}
+.film-modal.open { display: flex; }
+
+.film-modal-inner {
+  position: relative;
+  width: 90%;
+  max-width: 960px;
+  aspect-ratio: 16/9;
+  background: #000;
+  border: 1px solid rgba(201,162,39,0.3);
+  box-shadow: 0 0 80px rgba(201,162,39,0.08);
+}
+.film-modal-close {
+  position: absolute;
+  top: -44px; right: 0;
+  background: none;
+  border: none;
+  color: #c9a227;
+  font-size: 26px;
+  cursor: pointer;
+  font-family: 'Lexend', sans-serif;
+  line-height: 1;
+  padding: 4px 8px;
+  transition: color 0.2s;
+}
+.film-modal-close:hover { color: #f0d060; }
+#filmIframe { width:100%; height:100%; display:block; border:none; }
+
+/* ── KEYFRAMES ── */
+@keyframes heroFadeUp {
+  from { opacity:0; transform:translateY(18px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes heroFadeIn {
+  from { opacity:0; } to { opacity:1; }
+}
+@keyframes heroPulse {
+  0%,100% { transform:scale(1);   opacity:1; }
+  50%      { transform:scale(1.5); opacity:0.5; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 5rem 1.5rem 3rem;
+    min-height: auto;
+  }
+  .hero::after { display:none; }
+  .hero-right {
+    height: 56vw;
+    min-height: 240px;
+    margin: 0 0 2rem 0;
+    order: -1;
+  }
+  .hero-left { padding: 0; }
+}
+</style>
+
+<script>
+(function() {
+  const watchBtn = document.getElementById('watchFilmBtn');
+  const openBtn  = document.getElementById('openFilmBtn');
+  const modal    = document.getElementById('filmModal');
+  const closeBtn = document.getElementById('closeFilmBtn');
+  const iframe   = document.getElementById('filmIframe');
+
+  function openModal() {
+    iframe.src = iframe.dataset.src;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    iframe.src = '';
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  if (watchBtn) watchBtn.addEventListener('click', openModal);
+  if (openBtn)  openBtn.addEventListener('click', openModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+})();
+</script>

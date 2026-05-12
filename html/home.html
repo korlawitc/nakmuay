@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <script src="../java/lang.js"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAK MUAY</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/universe_additions.css">
+  <script defer src="../java/include.js"></script>
+</head>
+<body>
+  <div id="navbar"></div>
+  <main>
+    <section class="hero">
+
+  <div class="hero-left">
+
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      <span data-i18n="hero_eyebrow">Disciplined Prestige</span>
+      <span class="hero-eyebrow-dot"></span>
+    </div>
+
+    <h1 class="hero-title">
+      <span data-i18n="hero_title">จิตวิญญาณ</span><br>
+      <span class="hero-title-gold" data-i18n="hero_title_gold">แห่งประเทศไทย</span>
+    </h1>
+
+    <p class="hero-desc" data-i18n="hero_desc">
+      "เชิดชูตำนาน สร้างนิยามแห่งศักยภาพ สัมผัสศิลปะแห่งอาวุธทั้งแปดอย่างแท้จริง ผ่านการฝึกระดับเอลีตและรากเหง้าวัฒนธรรมอันทรงคุณค่า"
+    </p>
+
+    <div class="hero-buttons">
+      <a href="/html/Course.html" class="btn-gold" data-i18n="hero_btn_course">ดูคอร์ส</a>
+      <button class="btn-outline" id="watchFilmBtn">
+        <span class="play-ring"></span>
+        <span data-i18n="hero_btn_video">ดูวิดีโอ</span>
+      </button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-label" data-i18n="stat_gyms">ยิมในประเทศไทย</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">80+</div>
+        <div class="stat-label" data-i18n="stat_countries">ประเทศทั่วโลก</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">2,400+</div>
+        <div class="stat-label" data-i18n="stat_students">นักเรียนมวย</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hero-right">
+    <div class="frame-corner fc-tl"></div>
+    <div class="frame-corner fc-tr"></div>
+    <div class="frame-corner fc-bl"></div>
+    <div class="frame-corner fc-br"></div>
+    <div class="frame-border"></div>
+
+    <video class="hero-video" autoplay muted loop playsinline poster="/assets/images/hero.png">
+      <source src="/assets/videos/hero.mp4" type="video/mp4">
+    </video>
+    <img src="/assets/images/hero.png" alt="Muay Thai" class="hero-img-fallback">
+
+    <div class="video-overlay"></div>
+
+    <div class="video-label">
+      <div class="video-label-dot"></div>
+      <div>
+        <div class="video-label-title">NAK MUAY · VDO</div>
+        <div class="video-label-sub">SWU ASOKE · Bangkok</div>
+      </div>
+    </div>
+
+    <div class="video-play-hover" id="openFilmBtn">
+      <div class="play-big"></div>
+    </div>
+  </div>
+
+  <div class="film-modal" id="filmModal">
+    <div class="film-modal-inner">
+      <button class="film-modal-close" id="closeFilmBtn">✕</button>
+      <iframe
+        id="filmIframe"
+        src=""
+        data-src="https://youtu.be/GkiPx9fo7hs?si=Hpeo9aEzk_quFwgw"
+        frameborder="0"
+        allow="autoplay; fullscreen"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+
+</section>
+
+<style>
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  overflow: hidden;
+  background: #07090f;
+  padding: 0 3rem 0 4rem;
+}
+</style>
+
+<script>
+// Hero modal and video controls
+document.getElementById('watchFilmBtn').addEventListener('click', () => {
+  document.getElementById('filmModal').style.display = 'flex';
+  const iframe = document.getElementById('filmIframe');
+  iframe.src = iframe.dataset.src;
+});
+
+document.getElementById('closeFilmBtn').addEventListener('click', () => {
+  document.getElementById('filmModal').style.display = 'none';
+  document.getElementById('filmIframe').src = '';
+});
+
+document.getElementById('openFilmBtn').addEventListener('click', () => {
+  document.getElementById('filmModal').style.display = 'flex';
+  const iframe = document.getElementById('filmIframe');
+  iframe.src = iframe.dataset.src;
+});
+
+document.getElementById('filmModal').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('filmModal')) {
+    document.getElementById('filmModal').style.display = 'none';
+    document.getElementById('filmIframe').src = '';
+  }
+});
+</script>
+
+<section class="heritage">
+
+  <div class="section-title">
+    <span class="diamond-icon">◈</span>
+    <h3 data-i18n="h_heritage_title">Heritage Highlights</h3>
+    <div class="line"></div>
+    <span class="diamond-icon">◈</span>
+    <h3 data-i18n="h_heritage_explore">สำรวจ</h3>
+    <div class="line"></div>
+  </div>
+
+  <div class="grid-layout">
+
+    <div class="card reveal">
+      <div class="card-image">
+        <img src="/assets/images/card1.png" alt="Wai Kru">
+      </div>
+      <div class="card-content">
+        <div class="card-tag" data-i18n="h_card1_tag">TRADITION</div>
+        <h4 data-i18n="h_card1_title">พิธีการรำมวยไหว้ครู</h4>
+        <p data-i18n="h_card1_desc">เรียนรู้ความหมายของร่ายรำศักดิ์สิทธิ์ก่อนขึ้นสังเวียน ที่สะท้อนการเคารพต่อครูบาอาจารย์ บรรพชน และจิตวิญญาณแห่งนักสู้ที่สืบทอดผ่านกาลเวลา</p>
+        <div class="card-footer"></div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="transition-delay:.12s">
+      <div class="card-image">
+        <img src="/assets/images/card2.png" alt="Golden Era">
+      </div>
+      <div class="card-content">
+        <div class="card-tag" data-i18n="h_card2_tag">HISTORY</div>
+        <h4 data-i18n="h_card2_title">ตำนานยุคทองแห่งมวยไทย</h4>
+        <p data-i18n="h_card2_desc">ถ่ายทอดเรื่องราวของเหล่านักสู้ผู้สร้างยุคที่ยิ่งใหญ่ที่สุดของมวยไทย และเป็นผู้วางรากฐานเทคนิคการต่อสู้สมัยใหม่ ที่ยังทรงอิทธิพลต่อวงการมวยทั่วโลกจนถึงปัจจุบัน</p>
+        <div class="card-footer"></div>
+      </div>
+    </div>
+
+    <div class="finder reveal" style="transition-delay:.24s">
+      <span class="finder-icon">◎</span>
+      <h4 data-i18n="h_finder_title">Gym Finder</h4>
+      <p data-i18n="h_finder_desc">Locate verified elite training camps globally. Filter by authentic lineage and facilities.</p>
+      <div class="finder-input-wrap">
+        <input type="text"
+               placeholder="Enter city or country..."
+               data-i18n-placeholder="h_finder_placeholder">
+        <button class="finder-search-btn" onclick="window.location.href='GymFinder.html'">🔍</button>
+      </div>
+      <button class="btn-outline-full" data-i18n="h_finder_btn" onclick="window.location.href='GymFinder.html'">VIEW DIRECTORY</button>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="universe">
+
+  <div class="universe-intro reveal">
+    <div class="universe-intro-text">
+      <div class="badge" data-i18n="u_badge">THE SCIENCE OF WARRIORS</div>
+      <h2>
+        <span data-i18n="u_title">The Eight Limbs</span>
+        <span data-i18n="u_title2">Universe</span>
+      </h2>
+      <p data-i18n="u_desc">มวยไทยไม่ใช่แค่กีฬา — มันคือระบบการรบที่วิวัฒนาการมากว่า 2,000 ปี ทุกท่าไม้ตายมีฟิสิกส์เบื้องหลัง ทุกพิธีกรรมมีประวัติศาสตร์ซ่อนอยู่ ทุกนักรบมีตำนานที่โลกต้องรู้</p>
+    </div>
+    <div class="universe-intro-stats">
+      <div class="ustat reveal" style="transition-delay:.1s">
+        <div class="ustat-row"><span class="ustat-num" data-target="2000">0</span><span class="ustat-unit">+ ปี</span></div>
+        <div class="ustat-label" data-i18n="u_stat_years">ประวัติศาสตร์</div>
+      </div>
+      <div class="ustat reveal" style="transition-delay:.2s">
+        <div class="ustat-row"><span class="ustat-num" data-target="130">0</span><span class="ustat-unit">+</span></div>
+        <div class="ustat-label" data-i18n="u_stat_countries">ประเทศทั่วโลก</div>
+      </div>
+      <div class="ustat reveal" style="transition-delay:.3s">
+        <div class="ustat-row"><span class="ustat-num" data-target="8">0</span><span class="ustat-unit"></span></div>
+        <div class="ustat-label" data-i18n="u_stat_weapons">อาวุธของร่างกาย</div>
+      </div>
+      <div class="ustat reveal" style="transition-delay:.4s">
+        <div class="ustat-row"><span class="ustat-num" data-target="1700">0</span><span class="ustat-unit"> N</span></div>
+        <div class="ustat-label" data-i18n="u_stat_force">แรงศอก (นิวตัน)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="parallax-banner" style="background-image:url('/assets/images/warrior1.png')">
+    <div class="parallax-overlay"></div>
+    <div class="parallax-text reveal">
+      <span class="parallax-label" data-i18n="u_p1_label">BORN IN BATTLE</span>
+      <h3>
+        <span data-i18n="u_p1_title">จากสนามรบ</span><br>
+        <span data-i18n="u_p1_span">สู่สนามโลก</span>
+      </h3>
+    </div>
+  </div>
+
+  <div class="section-title reveal">
+    <span class="diamond-icon">◈</span>
+    <h3 data-i18n="u_limbs_title">8 อาวุธแห่งร่างกาย</h3>
+    <div class="line"></div>
+  </div>
+  <p class="universe-sub reveal" data-i18n="u_limbs_sub">กดที่การ์ดเพื่อดูข้อมูลเชิงลึกและฟิสิกส์เบื้องหลัง</p>
+
+  <div class="hscroll-wrapper">
+    <div class="hscroll-track" id="limbTrack">
+      <div class="limb-card">
+        <div class="limb-card-inner">
+          <div class="limb-card-front">
+            <img src="/assets/images/limb-fist.png" alt="Fist">
+            <div class="limb-label"><div class="card-tag">WEAPON 01</div><h4 data-i18n="limb1_title">หมัด · Punch</h4></div>
+          </div>
+          <div class="limb-card-back">
+            <div class="card-tag">WEAPON 01</div>
+            <h4 data-i18n="limb1_title">หมัด · Punch</h4>
+            <p data-i18n="limb1_back">หมัดตรง หมัดเสย หมัดเหวี่ยง — ความเร็วสูงสุด 12 เมตร/วินาที สร้างแรงกระแทกเทียบเท่าน้ำหนัก 80 กิโลกรัมกดในพื้นที่ขนาดเหรียญบาท</p>
+          </div>
+        </div>
+      </div>
+     <div class="limb-card">
+  <div class="limb-card-inner">
+    <div class="limb-card-front">
+      <img src="/assets/images/limb-elbow.png" alt="Elbow">
+      <div class="limb-label">
+        <div class="card-tag" data-i18n="limb2_tag">WEAPON 02</div>
+        <h4 data-i18n="limb2_title">ศอก · Elbow</h4>
+      </div>
+    </div>
+    <div class="limb-card-back">
+      <div class="card-tag" data-i18n="limb2_tag">WEAPON 02</div>
+      <h4 data-i18n="limb2_title">ศอก · Elbow</h4>
+      <p data-i18n="limb2_back">อาวุธร้ายแรงที่สุด กระดูกศอกแข็งกว่าหมัด 3 เท่า ทำบาดแผลฉีกได้ในระยะประชิดที่หมัดทำอะไรไม่ได้ เป็นเหตุผลที่หลายลีกห้ามใช้</p>
+    </div>
+  </div>
+</div>
+
+<div class="limb-card">
+  <div class="limb-card-inner">
+    <div class="limb-card-front">
+      <img src="/assets/images/limb-knee.png" alt="Knee">
+      <div class="limb-label">
+        <div class="card-tag" data-i18n="limb3_tag">WEAPON 03</div>
+        <h4 data-i18n="limb3_title">เข่า · Knee</h4>
+      </div>
+    </div>
+    <div class="limb-card-back">
+      <div class="card-tag" data-i18n="limb3_tag">WEAPON 03</div>
+      <h4 data-i18n="limb3_title">เข่า · Knee</h4>
+      <p data-i18n="limb3_back">เข่าตรง เข่าลอย เข่าเฉียง — ใช้ใน clinch ที่คู่ต่อสู้หนีไม่ได้ หนึ่งในเหตุผลหลักที่มวยไทยถูกนำมาใช้ใน MMA ทั่วโลก</p>
+    </div>
+  </div>
+</div>
+
+<div class="limb-card">
+  <div class="limb-card-inner">
+    <div class="limb-card-front">
+      <img src="/assets/images/limb-kick.png" alt="Kick">
+      <div class="limb-label">
+        <div class="card-tag" data-i18n="limb4_tag">WEAPON 04</div>
+        <h4 data-i18n="limb4_title">เตะ · Kick</h4>
+      </div>
+    </div>
+    <div class="limb-card-back">
+      <div class="card-tag" data-i18n="limb4_tag">WEAPON 04</div>
+      <h4 data-i18n="limb4_title">เตะ · Kick</h4>
+      <p data-i18n="limb4_back">Roundhouse kick สร้างแรงได้ถึง 9,000 นิวตัน มากกว่าแรงที่ใช้ทุบอิฐ 50 ก้อน เป็นเหตุผลที่นักกีฬา MMA ทุกคนต้องเรียนมวยไทย</p>
+    </div>
+  </div>
+</div>
+
+<div class="limb-card">
+  <div class="limb-card-inner">
+    <div class="limb-card-front">
+      <img src="/assets/images/Shin.png" alt="Shin">
+      <div class="limb-label">
+        <div class="card-tag" data-i18n="limb5_tag">WEAPON 05</div>
+        <h4 data-i18n="limb5_title">แข้ง · Shin</h4>
+      </div>
+    </div>
+    <div class="limb-card-back">
+      <div class="card-tag" data-i18n="limb5_tag">WEAPON 05</div>
+      <h4 data-i18n="limb5_title">แข้ง · Shin</h4>
+      <p data-i18n="limb5_back">ฝึกโดยการเตะกล้วย ต้นไม้ และกระสอบหลายหมื่นครั้ง จนกระดูก Tibia หนาและแข็งกว่าคนทั่วไปถึง 40% — นี่คือ "Iron Shin" ที่แท้จริง</p>
+    </div>
+  </div>
+</div>
+
+<div class="limb-card">
+  <div class="limb-card-inner">
+    <div class="limb-card-front">
+      <img src="/assets/images/Clinch & Throws.png" alt="Clinch & Throws">
+      <div class="limb-label">
+        <div class="card-tag" data-i18n="limb6_tag">WEAPON 06-08</div>
+        <h4 data-i18n="limb6_title">Clinch & Throws</h4>
+      </div>
+    </div>
+    <div class="limb-card-back">
+      <div class="card-tag" data-i18n="limb6_tag">WEAPON 06-08</div>
+      <h4 data-i18n="limb6_title">Clinch & Throws</h4>
+      <p data-i18n="limb6_back">Plum Position คือองค์ความรู้ที่ไม่มีในกีฬาใดในโลก ควบคุมคู่ต่อสู้ได้ 100% ก่อนปล่อยเข่าและศอกในระยะประชิดสุด</p>
+    </div>
+  </div>
+</div>
+
+    </div>
+    <button class="hscroll-btn hscroll-prev" id="limbPrev">‹</button>
+    <button class="hscroll-btn hscroll-next" id="limbNext">›</button>
+  </div>
+
+  <div class="parallax-banner" style="background-image:url('/assets/images/warrior2.png')">
+    <div class="parallax-overlay"></div>
+    <div class="parallax-text reveal">
+      <span class="parallax-label" data-i18n="u_p2_label">POP CULTURE</span>
+      <h3>
+        <span data-i18n="u_p2_title">มวยไทย</span><br>
+        <span data-i18n="u_p2_span">พิชิตโลก</span>
+      </h3>
+    </div>
+  </div>
+
+  <div class="section-title reveal">
+    <span class="diamond-icon">◈</span>
+    <h3 data-i18n="u_pop_title">มวยไทยในป๊อปคัลเจอร์</h3>
+    <div class="line"></div>
+  </div>
+
+  <div class="popculture-grid">
+    <!-- Pop Culture Cards -->
+<div class="pc-card reveal">
+  <div class="pc-icon">🎬</div>
+  <div class="card-tag" data-i18n="pc1_tag">FILM</div>
+  <h4 data-i18n="pc1_title">องค์บาก (2003)</h4>
+  <p data-i18n="pc1_desc">Tony Jaa ทำ stunt...</p>
+  <div class="pc-stat" data-i18n="pc1_stat">ROI 1,167%</div>
+</div>
+
+<div class="pc-card reveal" style="transition-delay:.1s">
+  <div class="pc-icon">🎮</div>
+  <div class="card-tag" data-i18n="pc2_tag">GAMING</div>
+  <h4 data-i18n="pc2_title">Street Fighter · Tekken · UFC</h4>
+  <p data-i18n="pc2_desc">ตัวละครที่ได้แรงบันดาลใจ...</p>
+  <div class="pc-stat" data-i18n="pc2_stat">3B+ players</div>
+</div>
+
+<div class="pc-card reveal" style="transition-delay:.2s">
+  <div class="pc-icon">🥊</div>
+  <div class="card-tag" data-i18n="pc3_tag">MMA / UFC</div>
+  <h4 data-i18n="pc3_title">The Muay Thai Takeover</h4>
+  <p data-i18n="pc3_desc">นักสู้ UFC...</p>
+  <div class="pc-stat" data-i18n="pc3_stat">70% UFC fighters</div>
+</div>
+
+<div class="pc-card reveal" style="transition-delay:.3s">
+  <div class="pc-icon">📱</div>
+  <div class="card-tag" data-i18n="pc4_tag">SOCIAL MEDIA</div>
+  <h4 data-i18n="pc4_title">TikTok Muay Thai Boom</h4>
+  <p data-i18n="pc4_desc">#MuayThai...</p>
+  <div class="pc-stat" data-i18n="pc4_stat">12B+ views</div>
+</div>
+  </div>
+
+  <div class="section-title reveal">
+    <span class="diamond-icon">◈</span>
+    <h3 data-i18n="u_legends_title">ตำนานนักรบที่โลกต้องรู้</h3>
+    <div class="line"></div>
+  </div>
+
+  <div class="accordion reveal">
+<!-- Accordion -->
+<div class="acc-item">
+  <button class="acc-header">
+    <span class="acc-num">01</span>
+    <span class="acc-title" data-i18n="acc1_title">นายขนมต้ม — The Father of Muay Thai Arts</span>
+    <span class="acc-arrow">›</span>
+  </button>
+  <div class="acc-body">
+    <p data-i18n="acc1_body">ปี 1774...</p>
+    <div class="acc-tag" data-i18n="acc1_tag">17 มีนาคม — วันมวยไทยแห่งชาติ</div>
+  </div>
+</div>
+
+<div class="acc-item">
+  <button class="acc-header">
+    <span class="acc-num">02</span>
+    <span class="acc-title" data-i18n="acc2_title">แสนชัย — The Untouchable Legend</span>
+    <span class="acc-arrow">›</span>
+  </button>
+  <div class="acc-body">
+    <p data-i18n="acc2_body">แชมป์โลก 4 รุ่น...</p>
+    <div class="acc-tag" data-i18n="acc2_tag">4× World Champion · Pound-for-Pound GOAT</div>
+  </div>
+</div>
+
+<div class="acc-item">
+  <button class="acc-header">
+    <span class="acc-num">03</span>
+    <span class="acc-title" data-i18n="acc3_title">บัวขาว — The Global Ambassador</span>
+    <span class="acc-arrow">›</span>
+  </button>
+  <div class="acc-body">
+    <p data-i18n="acc3_body">Buakaw Banchamek...</p>
+    <div class="acc-tag" data-i18n="acc3_tag">K-1 Champion · 10M+ followers</div>
+  </div>
+</div>
+  </div>
+
+  <div class="universe-quote reveal">
+    <div class="uq-emblem">◈</div>
+    <blockquote>
+      <span data-i18n="u_quote_text">"มวยไทยคือ Soft Power ที่ทรงพลังที่สุดของไทย เพราะมันไม่ได้ขายภาพลักษณ์ — มันขาย</span>
+      <span data-i18n="u_quote_span">ประสบการณ์</span>"
+    </blockquote>
+    <cite data-i18n="u_quote_cite">— NAK MUAY Heritage Archive</cite>
+  </div>
+
+</section>
+
+<script>
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = +el.dataset.target;
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min((now - start) / 1800, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.floor(ease * target).toLocaleString();
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toLocaleString();
+    };
+    requestAnimationFrame(tick);
+    counterObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.ustat-num').forEach(el => counterObs.observe(el));
+
+document.getElementById('limbPrev').addEventListener('click', () => {
+  document.getElementById('limbTrack').scrollBy({ left: -320, behavior: 'smooth' });
+});
+document.getElementById('limbNext').addEventListener('click', () => {
+  document.getElementById('limbTrack').scrollBy({ left: 320, behavior: 'smooth' });
+});
+
+document.querySelectorAll('.limb-card').forEach(card => {
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+});
+
+document.querySelectorAll('.acc-header').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+window.addEventListener('scroll', () => {
+  document.querySelectorAll('.parallax-banner').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    el.style.backgroundPositionY = `calc(center + ${rect.top * 0.3}px)`;
+  });
+});
+</script>
+  <div id="footer"></div>
+</body>
+</html>
